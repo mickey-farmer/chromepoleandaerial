@@ -1,0 +1,1241 @@
+{
+  "site": {
+    "name": "CHROME Pole & Aerial",
+    "logo": "/images/logo.webp",
+    "shareImage": "/images/share.jpg",
+    "email": "info@chromepoleandaerial.com",
+    "phone": "(405) 619-8123",
+    "address": [
+      "617 W. Sheridan Ave. #7",
+      "In Sailor & The Dock",
+      "Oklahoma City, OK 73102"
+    ],
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=617+W+Sheridan+Ave+Oklahoma+City+OK+73102",
+    "social": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/chromeokc"
+      },
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/chromeokc"
+      }
+    ],
+    "momenceId": "235677",
+    "announcement": {
+      "show": true,
+      "text": "Gift card sale: 20% off with code **HOLIDAY26** through 12/31",
+      "label": "Shop gift cards",
+      "href": "https://momence.com/gcc/235677",
+      "until": "2026-12-31"
+    },
+    "menu": [
+      {
+        "label": "Classes",
+        "href": "/classes"
+      },
+      {
+        "label": "Instructors",
+        "href": "/instructors"
+      },
+      {
+        "label": "Studio",
+        "href": "/studio"
+      },
+      {
+        "label": "Pricing and FAQs",
+        "href": "/faqs"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      }
+    ],
+    "menuButton": {
+      "label": "Book a class",
+      "href": "/book-a-class"
+    },
+    "footerLinks": [
+      {
+        "label": "Private parties and lessons",
+        "href": "/private-parties"
+      },
+      {
+        "label": "Location and contact",
+        "href": "/location"
+      },
+      {
+        "label": "Gift cards",
+        "href": "https://momence.com/gcc/235677"
+      },
+      {
+        "label": "Merchandise",
+        "href": "https://momence.com/CHROME-Pole-%26-Aerial/products/235677"
+      },
+      {
+        "label": "Log in to Momence",
+        "href": "https://momence.com/sign-in"
+      },
+      {
+        "label": "Privacy policy",
+        "href": "/privacy-policy"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "slug": "",
+      "title": "CHROME Pole & Aerial | Oklahoma City",
+      "description": "Pole, aerial silks, lyra, hammock, trapeze and flexibility classes for every body and every level, inside Sailor & The Dock in Oklahoma City.",
+      "hidden": false,
+      "sections": [
+        {
+          "type": "hero",
+          "hidden": false,
+          "heading": "Come where you’re celebrated, not tolerated.",
+          "text": "Pole and aerial classes in Oklahoma City, for every age, size, shape, color and gender identity.",
+          "buttons": [
+            {
+              "label": "Book a class",
+              "href": "/book-a-class",
+              "style": "primary"
+            },
+            {
+              "label": "See our classes",
+              "href": "/classes",
+              "style": "secondary"
+            }
+          ],
+          "image": "/images/jeanette-silks.webp",
+          "imageAlt": "CHROME owner Jeanette reaching toward the camera from purple aerial silks",
+          "imageFocus": "50% 30%"
+        },
+        {
+          "type": "callout",
+          "hidden": false,
+          "heading": "Your first class is $10",
+          "text": "Use code **FIRSTCLASS** when you book. Start with any class that ends in 101. No experience needed.",
+          "buttons": [
+            {
+              "label": "Find a 101 class",
+              "href": "/book-a-class",
+              "style": "primary"
+            }
+          ],
+          "tone": "blush"
+        },
+        {
+          "type": "cards",
+          "hidden": false,
+          "heading": "Find your way off the ground",
+          "text": "",
+          "cards": [
+            {
+              "title": "Pole",
+              "text": "Leveled classes from 101 to 501, plus choreography, low flow and heels.",
+              "image": "/images/heels-stage.webp",
+              "imageAlt": "Dancer in heels suspended upside down on a pole",
+              "href": "/classes#pole-levels"
+            },
+            {
+              "title": "Aerial",
+              "text": "Hammock, lyra, split silks and static trapeze, from first climb to full routine.",
+              "image": "/images/silks-pose.webp",
+              "imageAlt": "Aerialist wrapped in purple silks",
+              "href": "/classes#aerial"
+            },
+            {
+              "title": "Flexibility",
+              "text": "Active flexibility, handstands and prehab to keep you strong and moving.",
+              "image": "/images/silks-split.webp",
+              "imageAlt": "Aerialist in a full split between silks",
+              "href": "/classes#flexibility"
+            }
+          ]
+        },
+        {
+          "type": "height",
+          "hidden": false,
+          "heading": "Room to go all the way up",
+          "text": "Our six Lupit poles stand 14.5 feet tall, over a floating dance floor that’s kinder to your joints.",
+          "poleFeet": 14.5,
+          "markerFeet": 5.5,
+          "markerLabel": "Most of us",
+          "specs": [],
+          "buttons": [
+            {
+              "label": "Tour the studio",
+              "href": "/studio",
+              "style": "secondary"
+            }
+          ]
+        },
+        {
+          "type": "split",
+          "hidden": false,
+          "heading": "Come for the workout, stay for the friends",
+          "text": "CHROME founder Jeanette Sealey started this studio because she loves to see people realize the strength they already have. You’ll find it here, along with a room full of people cheering you on.",
+          "buttons": [
+            {
+              "label": "Meet our instructors",
+              "href": "/instructors",
+              "style": "secondary"
+            }
+          ],
+          "image": "/images/chrome-community.webp",
+          "imageAlt": "A big group of CHROME students in costume, smiling together in the studio",
+          "imageSide": "left",
+          "imageFocus": "50% 50%"
+        },
+        {
+          "type": "quote",
+          "hidden": false,
+          "text": "I’ve deeply enjoyed classes, more so than I think I’ve enjoyed anything for a long time.",
+          "name": "Beth S."
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "title": "About us",
+      "description": "CHROME Pole & Aerial is a welcoming pole and aerial studio in Oklahoma City, founded by Jeanette Sealey in 2022.",
+      "hidden": false,
+      "sections": [
+        {
+          "type": "hero",
+          "hidden": false,
+          "heading": "Strength looks like you",
+          "text": "We believe pole and aerial arts are for every age, size, shape, color and gender identity. Our goal is to empower you and help you grow physically and mentally.",
+          "buttons": [
+            {
+              "label": "Book a class",
+              "href": "/book-a-class",
+              "style": "primary"
+            }
+          ],
+          "image": "/images/chrome-community.webp",
+          "imageAlt": "A big group of CHROME students in costume, smiling together in the studio",
+          "imageFocus": "50% 50%"
+        },
+        {
+          "type": "features",
+          "hidden": false,
+          "heading": "What we care about",
+          "text": "",
+          "items": [
+            {
+              "title": "Safety",
+              "text": "Every instructor is trained in aerial rigging, in how to spot a student and in keeping the room safe for everyone. [See how we do it](/studio)."
+            },
+            {
+              "title": "Technique",
+              "text": "Jeanette has a degree in Dance Management from Oklahoma City University, and our instructors train regularly. Every class starts with a warmup and builds through progressions and strength work."
+            },
+            {
+              "title": "Expression",
+              "text": "Self-expression looks different for every person who walks in the door, and we celebrate whatever self you are today. Dance with heels or without."
+            }
+          ]
+        },
+        {
+          "type": "split",
+          "hidden": false,
+          "heading": "Meet Jeanette",
+          "text": "Jeanette Sealey found pole and aerial arts in 2016 and opened CHROME in January 2022. She performs professionally across the region and has competed on the national stage.\n\nShe has loved every moment of seeing this community come together.",
+          "buttons": [
+            {
+              "label": "Read her bio",
+              "href": "/instructors#jeanette",
+              "style": "secondary"
+            }
+          ],
+          "image": "/images/instructor-jeanette.webp",
+          "imageAlt": "Jeanette mid-dance on one leg, arm raised",
+          "imageSide": "right",
+          "imageFocus": "50% 4%"
+        },
+        {
+          "type": "quote",
+          "hidden": false,
+          "text": "I’ve deeply enjoyed classes, more so than I think I’ve enjoyed anything for a long time.",
+          "name": "Beth S."
+        }
+      ]
+    },
+    {
+      "slug": "classes",
+      "title": "Our classes",
+      "description": "Pole levels, choreography, heels, hammock, lyra, silks, trapeze, flexibility and open gym at CHROME in Oklahoma City.",
+      "hidden": false,
+      "sections": [
+        {
+          "type": "intro",
+          "hidden": false,
+          "heading": "Our classes",
+          "text": "New here? Start with any class that ends in 101. You don’t need experience, and you can join our curriculum at any week.",
+          "buttons": [
+            {
+              "label": "See the schedule",
+              "href": "/book-a-class",
+              "style": "primary"
+            }
+          ]
+        },
+        {
+          "type": "classList",
+          "hidden": false
+        },
+        {
+          "type": "callout",
+          "hidden": false,
+          "heading": "Want one-on-one time or a group event?",
+          "text": "Book a private lesson or plan a private party.",
+          "buttons": [
+            {
+              "label": "Private lessons",
+              "href": "/private-parties#private-lessons",
+              "style": "primary"
+            },
+            {
+              "label": "Private parties",
+              "href": "/private-parties",
+              "style": "secondary"
+            }
+          ],
+          "tone": "blush"
+        }
+      ]
+    },
+    {
+      "slug": "instructors",
+      "title": "Our instructors",
+      "description": "Meet the pole, aerial and flexibility instructors at CHROME Pole & Aerial in Oklahoma City.",
+      "hidden": false,
+      "sections": [
+        {
+          "type": "intro",
+          "hidden": false,
+          "heading": "Our instructors",
+          "text": "Our award-winning instructors are ready to welcome you in for the most fun workout you’ll ever have.",
+          "buttons": []
+        },
+        {
+          "type": "instructorList",
+          "hidden": false
+        },
+        {
+          "type": "callout",
+          "hidden": false,
+          "heading": "Find a class with your favorite",
+          "text": "Filter the schedule by instructor.",
+          "buttons": [
+            {
+              "label": "See the schedule",
+              "href": "/book-a-class",
+              "style": "primary"
+            }
+          ],
+          "tone": "blush"
+        }
+      ]
+    },
+    {
+      "slug": "studio",
+      "title": "The studio",
+      "description": "Six 14.5-foot Lupit poles, a floating dance floor, a padded aerial room and a custom rigging system. See the CHROME studio in Oklahoma City.",
+      "hidden": false,
+      "sections": [
+        {
+          "type": "intro",
+          "hidden": false,
+          "heading": "Tall poles, soft floors, serious rigging",
+          "text": "Everything in our space is here to help you climb higher and land safely.",
+          "buttons": []
+        },
+        {
+          "type": "height",
+          "hidden": false,
+          "heading": "14.5 feet of pole",
+          "text": "Six Lupit studio poles run floor to ceiling, with plenty of room for climbs, drops and long spins.",
+          "poleFeet": 14.5,
+          "markerFeet": 5.5,
+          "markerLabel": "Most of us",
+          "buttons": [],
+          "specs": [
+            {
+              "value": "6",
+              "label": "Permanent Lupit studio poles"
+            },
+            {
+              "value": "45 mm",
+              "label": "Chrome finish"
+            },
+            {
+              "value": "20 × 30 ft",
+              "label": "Floating wood dance floor"
+            }
+          ]
+        },
+        {
+          "type": "features",
+          "hidden": false,
+          "heading": "Safety comes first",
+          "text": "",
+          "items": [
+            {
+              "title": "A floor with give",
+              "text": "Our floating dance floor is a safer cushion for your joints and body. Mats are always encouraged."
+            },
+            {
+              "title": "A padded aerial room",
+              "text": "Aerial classes happen over a padded floor, with extra crash mats and a secure custom rigging system."
+            },
+            {
+              "title": "Trained instructors",
+              "text": "Every instructor is trained in aerial rigging, in the proper way to spot a student and in keeping the room safe."
+            },
+            {
+              "title": "No metal on fabric",
+              "text": "Leave bracelets, rings and fitness watches at home. They can scratch or tear the equipment."
+            }
+          ]
+        },
+        {
+          "type": "split",
+          "hidden": false,
+          "heading": "Always double check",
+          "text": "Our auto-locking steel carabiners open with a twist and an inward push on the gate. Attach your equipment, and the gate snaps back into place.\n\n**Check that it’s fully shut, every time.**",
+          "buttons": [],
+          "image": "/images/carabiner.webp",
+          "imageAlt": "An oval auto-locking steel carabiner with its gate closed",
+          "imageSide": "right",
+          "wholeImage": true,
+          "imageFocus": "50% 50%"
+        },
+        {
+          "type": "steps",
+          "hidden": false,
+          "heading": "How we tie off",
+          "text": "For any apparatus, tie the ropes off with a cleat hitch.",
+          "steps": [
+            {
+              "image": "/images/rope-1.webp",
+              "imageAlt": "Cleat hitch diagram, step 1",
+              "text": ""
+            },
+            {
+              "image": "/images/rope-2.webp",
+              "imageAlt": "Cleat hitch diagram, step 2",
+              "text": ""
+            },
+            {
+              "image": "/images/rope-3.webp",
+              "imageAlt": "Cleat hitch diagram, step 3",
+              "text": ""
+            },
+            {
+              "image": "/images/rope-4.webp",
+              "imageAlt": "Cleat hitch diagram, step 4",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "hidden": false,
+          "heading": "How we tie silks",
+          "text": "",
+          "steps": [
+            {
+              "image": "/images/silks-1.webp",
+              "imageAlt": "",
+              "text": "Find the center of your silk."
+            },
+            {
+              "image": "/images/silks-2.webp",
+              "imageAlt": "",
+              "text": "Pull about 1 foot of fabric through the bottom hole of the rescue 8."
+            },
+            {
+              "image": "/images/silks-3.webp",
+              "imageAlt": "",
+              "text": "Loop the fabric under and pull it back through the center of the bottom hole."
+            },
+            {
+              "image": "/images/silks-4.webp",
+              "imageAlt": "",
+              "text": "Pull the loop up and over the top of the rescue 8."
+            },
+            {
+              "image": "/images/silks-5.webp",
+              "imageAlt": "",
+              "text": "Pull the fabric down to tighten the knot around the “ears” of the rescue 8. The tails stay on the outside of the knot, which keeps them separate."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "hidden": false,
+          "heading": "Come see it in person",
+          "text": "You’re welcome to stop by and look around.",
+          "buttons": [
+            {
+              "label": "Get directions",
+              "href": "/location",
+              "style": "primary"
+            }
+          ],
+          "tone": "blush"
+        }
+      ]
+    },
+    {
+      "slug": "book-a-class",
+      "title": "Book a class",
+      "description": "See the CHROME class schedule and book pole, aerial and flexibility classes in Oklahoma City.",
+      "hidden": false,
+      "sections": [
+        {
+          "type": "intro",
+          "hidden": false,
+          "heading": "Book a class",
+          "text": "New to CHROME? Take your first class for $10 with code **FIRSTCLASS**. Start with any class that ends in 101, or try Beginner Lyra or Hammock Combos.",
+          "buttons": [
+            {
+              "label": "New student package",
+              "href": "https://momence.com/CHROME-Pole-%26-Aerial/membership/New-Student-Package/776686",
+              "style": "primary"
+            },
+            {
+              "label": "Private lessons",
+              "href": "/private-parties#private-lessons",
+              "style": "secondary"
+            },
+            {
+              "label": "Gift cards",
+              "href": "https://momence.com/gcc/235677",
+              "style": "secondary"
+            }
+          ]
+        },
+        {
+          "type": "schedule",
+          "hidden": false,
+          "heading": "",
+          "text": ""
+        },
+        {
+          "type": "callout",
+          "hidden": false,
+          "heading": "Get the CHROME app",
+          "text": "See the schedule and book from your phone.",
+          "buttons": [
+            {
+              "label": "App for iPhone",
+              "href": "https://apps.apple.com/us/app/chrome-pole-aerial/id6771464688",
+              "style": "primary"
+            },
+            {
+              "label": "App for Android",
+              "href": "https://play.google.com/store/apps/details?id=com.ribbon.chromepoleaerial",
+              "style": "primary"
+            }
+          ],
+          "tone": "blush"
+        }
+      ]
+    },
+    {
+      "slug": "faqs",
+      "title": "Pricing and FAQs",
+      "description": "Class prices, packages, memberships, what to wear and studio policies at CHROME Pole & Aerial.",
+      "hidden": false,
+      "sections": [
+        {
+          "type": "intro",
+          "hidden": false,
+          "heading": "Pricing and FAQs",
+          "text": "New to CHROME? Take your first class for $10 with code **FIRSTCLASS**.",
+          "buttons": [
+            {
+              "label": "Book a class",
+              "href": "/book-a-class",
+              "style": "primary"
+            }
+          ]
+        },
+        {
+          "type": "prices",
+          "hidden": false,
+          "heading": "Prices",
+          "text": "Instructor-led classes and open gym cost the prices below unless the schedule lists a different one.",
+          "groups": [
+            {
+              "name": "Drop in",
+              "note": "",
+              "rows": [
+                {
+                  "name": "Instructor-led class",
+                  "price": "$25"
+                },
+                {
+                  "name": "Open gym",
+                  "price": "$15"
+                },
+                {
+                  "name": "First class with code FIRSTCLASS",
+                  "price": "$10"
+                }
+              ]
+            },
+            {
+              "name": "Packages",
+              "note": "The new student package expires after 45 days.",
+              "rows": [
+                {
+                  "name": "New student, 3 classes",
+                  "price": "$60"
+                },
+                {
+                  "name": "6 classes",
+                  "price": "$114"
+                },
+                {
+                  "name": "12 classes",
+                  "price": "$216"
+                }
+              ]
+            },
+            {
+              "name": "Monthly memberships",
+              "note": "3-month minimum. After that, you can cancel if you need to.",
+              "rows": [
+                {
+                  "name": "3 classes a month",
+                  "price": "$54"
+                },
+                {
+                  "name": "6 classes a month",
+                  "price": "$106"
+                },
+                {
+                  "name": "12 classes a month",
+                  "price": "$195"
+                },
+                {
+                  "name": "Unlimited",
+                  "price": "$240"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "hidden": false,
+          "heading": "What members get",
+          "text": "- Free open gym classes\n- 15% off merchandise and workshops\n- $20 off private lessons\n- Premium seating at studio showcases\n- One bottle of Monkey Hands of your choosing after 6 consecutive months"
+        },
+        {
+          "type": "faqs",
+          "hidden": false,
+          "heading": "Before your first class",
+          "items": [
+            {
+              "q": "It’s my first time. Which class should I take?",
+              "a": "We have a curriculum that has been carefully written and planned out by Chrome Staff. It is built with the intention of setting you up for success, at any level. Any class that ends in 101 is our beginner friendly course that will start your journey off on the right track."
+            },
+            {
+              "q": "I’m not in shape. Can anyone try this?",
+              "a": "Our motto is “Come where you’re celebrated, not tolerated.” No workouts needed before coming. Whether you feel you cannot dance, have no upper body strength or haven’t worked out in awhile, everyone starts at the beginning. You are not alone. Our type of fitness is unique, as is the journey for every person, but our staff and community will be here cheering you on with every step."
+            },
+            {
+              "q": "What should I wear?",
+              "a": "**Pole.** Wear shorts that end at least 2 inches above the knee and a tank or crop top. Bare skin at your knees and armpits helps you grip. Bring knee pads for choreography.\n\n**Aerial.** Wear leggings and a fitted top with sleeves that cover your knees, waist and armpits. This helps prevent burns. Avoid zippers, grommets and other metal.\n\n**Every class.** Leave bracelets, rings and fitness watches at home. They can damage the equipment."
+            },
+            {
+              "q": "When is Week 1?",
+              "a": "Check out our social media pages for the current curriculum week. You can find us **@chromeokc** on Instagram and Facebook. We post the new week every Monday!\n\nWhile the curriculum is progressive, you DO NOT need to start at Week 1. We suggest jumping in whenever you can! If you’re ready to graduate early, we’ll help you with that. Each CHROME instructor is prepared to provide you with alternative moves so if you come to a week that’s further along in the curriculum, don’t worry! We’ll take it back a week or so to ensure your experience is just as awesome!"
+            },
+            {
+              "q": "Is there anything else I should know?",
+              "a": "If you can, please try to refrain from moisturizing as much as possible on pole training days. Putting on lotion the night before is okay if you are someone who gets dry easily."
+            },
+            {
+              "q": "Will the equipment hold me?",
+              "a": "Yes. Our poles are studio-grade Lupit poles mounted to the ceiling, and our aerial equipment is professionally rated. If you’d like to talk through specifics, email [info@chromepoleandaerial.com](mailto:info@chromepoleandaerial.com)."
+            },
+            {
+              "q": "Is open gym taught?",
+              "a": "No. An instructor is there to help and spot, but you’ll warm up and practice on your own."
+            }
+          ]
+        },
+        {
+          "type": "faqs",
+          "hidden": false,
+          "heading": "Studio policies",
+          "items": [
+            {
+              "q": "Do I have to sign up online?",
+              "a": "We highly suggest it. Signing up online lets you pay and sign waivers ahead of time instead of using class time. Classes are limited to 12 people, and a class with fewer than two sign-ups will be canceled."
+            },
+            {
+              "q": "How do I cancel?",
+              "a": "Cancel or reschedule at least 8 hours before class through your [Momence account](https://momence.com/sign-in). If you cancel later or don’t show up, you’ll lose the class credit or payment.\n\nIf fewer than two people have signed up online 4 hours before class, we’ll cancel it and let you know by text or email. If only two people are signed up, the instructor may run a shorter class, up to half the scheduled time."
+            },
+            {
+              "q": "What if I’m late?",
+              "a": "To maintain student safety, students who arrive at class after the warm-up has been completed are not permitted to participate."
+            },
+            {
+              "q": "Can someone watch my class?",
+              "a": "No, only participants can stay for class. Everyone is welcome to stop by and see the space, and guests can watch during Graduation and Bring a Friend Week."
+            },
+            {
+              "q": "Can my child come with me to class?",
+              "a": "Our studio is designed for adult fitness training (ages 14 and up) with the exception of some youth offerings (ages 7 to 13). Due to the dynamic nature of our classes, and limited space, we cannot accommodate anyone in the studio who is not a participant, including infants, toddlers, or children. We appreciate your understanding in helping us maintain a safe and focused environment."
+            },
+            {
+              "q": "Can I record in the studio?",
+              "a": "To maintain a safe and inclusive environment, if you want to record during a class, do the following:\n\n- Request permission from all other students in the class before recording.\n- No live videos are allowed during classes. If you wish to live video using the studio space, you may do so during a private studio rental. Contact us for more information about booking private studio time."
+            },
+            {
+              "q": "What happens to lost items?",
+              "a": "It is the student’s responsibility to ensure their personal items are accounted for before leaving the studio. Personal items left behind in the studio are held for thirty days and are donated after."
+            },
+            {
+              "q": "What if I’ve had a medical event?",
+              "a": "To ensure the safety of our community, any student who experiences a significant medical event or emergency on studio premises is required to provide a **formal physician's clearance** before returning to classes, including instructor-led classes, open gyms, workshops or any other events. This documentation must explicitly state that the student is cleared for the specific activities you are returning to. We reserve the right to pause memberships and refuse entry until this documentation is received."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "private-parties",
+      "title": "Private parties and lessons",
+      "description": "Plan a private pole or aerial party, or book a one-on-one lesson, at CHROME in Oklahoma City.",
+      "hidden": false,
+      "sections": [
+        {
+          "type": "hero",
+          "hidden": false,
+          "heading": "Time to party",
+          "text": "Have the whole studio to yourselves for pole with chair and lap dance, or aerial. Drinks from The Dock Bar are right outside our doors.",
+          "buttons": [
+            {
+              "label": "Request a date",
+              "href": "#request-a-party",
+              "style": "primary"
+            },
+            {
+              "label": "Private lessons",
+              "href": "#private-lessons",
+              "style": "secondary"
+            }
+          ],
+          "image": "/images/private-party.webp",
+          "imageAlt": "Five friends cheering in front of a greenery wall at a CHROME party",
+          "imageFocus": "50% 35%"
+        },
+        {
+          "type": "prices",
+          "hidden": false,
+          "heading": "What it costs",
+          "text": "A non-refundable $114 deposit holds your reservation. You’ll pay it once we accept your request.",
+          "groups": [
+            {
+              "name": "Party price",
+              "note": "",
+              "rows": [
+                {
+                  "name": "Up to 6 people",
+                  "price": "$228"
+                },
+                {
+                  "name": "Each person over 6",
+                  "price": "$38"
+                }
+              ]
+            },
+            {
+              "name": "Your 90 minutes",
+              "note": "",
+              "rows": [
+                {
+                  "name": "Check-in and setup",
+                  "price": "15 min"
+                },
+                {
+                  "name": "Class instruction",
+                  "price": "60 min"
+                },
+                {
+                  "name": "Photos and cleanup",
+                  "price": "15 min"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "appointments",
+          "hidden": false,
+          "heading": "Request a party",
+          "text": "Choose the day and time you’d like. We’ll email you when your request is accepted. If we can’t do that time, we’ll be in touch about others.",
+          "boardId": "197872"
+        },
+        {
+          "type": "appointments",
+          "hidden": false,
+          "heading": "Private lessons",
+          "text": "Work one-on-one in pole or any aerial apparatus. Pick a time that works for you.",
+          "boardId": ""
+        }
+      ]
+    },
+    {
+      "slug": "location",
+      "title": "Location and contact",
+      "description": "Find CHROME Pole & Aerial inside Sailor & The Dock at 617 W. Sheridan Ave. in Oklahoma City.",
+      "hidden": false,
+      "sections": [
+        {
+          "type": "hero",
+          "hidden": false,
+          "heading": "Inside Sailor & The Dock",
+          "text": "We’re at the north end of the building, in the West Village and Film Row neighborhoods. Walk on through and you’ll find us.",
+          "buttons": [
+            {
+              "label": "Get directions",
+              "href": "https://www.google.com/maps/search/?api=1&query=617+W+Sheridan+Ave+Oklahoma+City+OK+73102",
+              "style": "primary"
+            }
+          ],
+          "image": "/images/sailor-and-the-dock.webp",
+          "imageAlt": "The white brick front of Sailor & The Dock with large windows",
+          "imageFocus": "70% 50%"
+        },
+        {
+          "type": "contact",
+          "hidden": false,
+          "heading": "Visit or get in touch",
+          "text": ""
+        },
+        {
+          "type": "features",
+          "hidden": false,
+          "heading": "Good to know",
+          "text": "",
+          "items": [
+            {
+              "title": "Parking",
+              "text": "We validate parking for free in the Sailor & The Dock lot just south of the building. Street parking is free too."
+            },
+            {
+              "title": "Right outside our doors",
+              "text": "The Dock Bar, Hunny and Honey coffee, and several fun, sustainable shops."
+            },
+            {
+              "title": "In the neighborhood",
+              "text": "Stitch Cafe, The Jones Assembly and more are an easy walk away."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "privacy-policy",
+      "title": "Privacy policy",
+      "description": "How CHROME Pole & Aerial collects, uses and protects your information.",
+      "hidden": false,
+      "sections": [
+        {
+          "type": "text",
+          "hidden": false,
+          "heading": "Privacy policy",
+          "text": "## Introduction\n\nCHROME Pole & Aerial values your privacy and is committed to protecting your personal data. This Privacy Policy outlines how we collect, use, and safeguard your information in accordance with applicable laws and regulations, including the Telephone Consumer Protection Act (TCPA) and the General Data Protection Regulation (GDPR), where applicable. This policy applies to our website [https://chromepoleandaerial.com/](https://chromepoleandaerial.com/) and any of our marketing activities, including SMS, email, and phone communications.\n\nBy visiting our website or interacting with our services, you agree to the collection and use of information in accordance with this policy.\n\n## 1. Information We Collect\n\nWe collect the following types of information to provide and improve our services:\n\n- **Personal Information**: This includes your name, phone number, email address, mailing address, and any other details you provide when you register for classes, subscribe to newsletters, or communicate with us.\n- **Usage Data**: We collect information about how our website and services are accessed and used. This can include information like IP addresses, browser types, operating systems, and pages visited on our website.\n- **Payment Information**: If you make a payment for services, we may collect billing details like credit card information or other payment methods.\n- **Cookies and Tracking Technologies**: We use cookies and similar tracking technologies to enhance your experience on our website and collect usage data. Cookies are small files stored on your device that help us improve website functionality and analyze user behavior. By using our website, you consent to our use of cookies.\n\n## 2. How We Use Your Information\n\nYour information is used for several purposes, including but not limited to:\n\n- **Providing Services**: To process your registrations, payments, and communications with you regarding your classes, memberships, or bookings.\n- **Marketing Communications**: To send you promotional materials, including newsletters, updates, and special offers via SMS, email, and phone calls. By providing your contact details, you consent to receiving marketing messages.\n- **Improving Our Services**: To analyze usage data to improve our website and services, ensuring a better user experience.\n\n## 3. TCPA Compliance & Marketing Communications\n\nIn compliance with the Telephone Consumer Protection Act (TCPA), we require your express consent before sending marketing messages, including SMS, emails, or phone calls. Here’s how we comply:\n\n- **Opt-In Consent**: You must actively opt in (i.e., by subscribing or giving explicit consent) to receive marketing communications from us via text, email, or phone.\n\nBy providing your phone number or email address, you consent to receive marketing communications such as promotions, updates, and other information from us.\n\nYou can opt in through our website, SMS subscription forms, or in-person at our center.\n\n- **Opt-Out Option**: You may opt out of marketing messages at any time. For SMS communications, you can text STOP to opt out. For email communications, you can unsubscribe by clicking the “unsubscribe” link at the bottom of any promotional email.\n- **Message Frequency**: We will inform you of the frequency of our marketing messages at the time of opting in. These messages may include class promotions, reminders, and exclusive offers.\n- **No Charges for Opting-In**: There is no charge for opting into our marketing communications, but standard carrier message rates may apply for SMS messages, depending on your mobile plan.\n\n## 4. Third-Party Sharing of Information\n\nWe do not sell, trade, or rent your personal data to third parties. However, we may share your information in the following circumstances:\n\n- **Service Providers**: We may share your information with trusted third-party vendors who assist us in processing payments, delivering marketing communications, and providing customer support. These third parties are required to protect your information and may only use it for the services they provide to us.\n- **Legal Requirements**: We may disclose your information if required to do so by law, such as in response to a subpoena or court order, or to protect our rights or the safety of others.\n\n## 5. Data Protection and Security\n\nWe implement industry-standard security measures to protect your personal data from unauthorized access, use, or disclosure. However, no data transmission over the internet or method of electronic storage is completely secure, and we cannot guarantee the absolute security of your information.\n\n## 6. Your Rights\n\nAs a user of our website and services, you have the following rights regarding your personal information:\n\n- **Access and Correction**: You can request access to the personal information we hold about you and ask for it to be corrected or updated.\n- **Data Deletion**: You have the right to request the deletion of your personal data, except where we are required to retain it for legal or contractual reasons.\n- **Opt-Out**: You can withdraw your consent to receive marketing messages at any time. You can unsubscribe from email communications or text “STOP” to opt-out of SMS messages.\n- **Children’s Privacy**: Our services are not intended for children under 13, and we do not knowingly collect personal information from children. If you believe we have inadvertently collected such information, please contact us to have it removed.\n\nTo exercise any of these rights, please contact us at info@chromepoleandaerial.com.\n\n## 7. Cookies and Tracking Technologies\n\nWe use cookies to enhance your experience, analyze traffic, and provide personalized content. Cookies are small files stored on your device. By using our website, you consent to the use of cookies. You can manage cookie preferences in your browser settings. For detailed information, please refer to our **Cookies Policy**.\n\n## 8. Changes to This Privacy Policy\n\nWe may update our Privacy Policy from time to time. Any changes will be posted on this page with an updated Effective Date. We encourage you to review this policy periodically for any updates.\n\n## 9. Contact Us\n\nIf you have any questions or concerns about this Privacy Policy or our data practices, please contact us at:\n\nCHROME Pole & Aerial\nEmail: info@chromepoleandaerial.com\nPhone: (405) 619-8123\nWebsite: [https://chromepoleandaerial.com/](https://chromepoleandaerial.com/)"
+        }
+      ]
+    }
+  ],
+  "classGroups": [
+    {
+      "id": "pole-levels",
+      "name": "Pole levels",
+      "intro": "Some classes combine two levels, such as Pole 101/201. Your instructor will give you moves that fit your level.",
+      "image": "/images/pole-stage.webp",
+      "imageAlt": "Dancer in an arched pose at the base of a pole under stage light",
+      "classes": [
+        {
+          "name": "Pole 101",
+          "level": "Beginner",
+          "text": "Never touched a pole? Start here. You’ll learn four moves a week and build on them as you go. No experience needed."
+        },
+        {
+          "name": "Pole 201",
+          "level": "High beginner to intermediate",
+          "text": "Start learning to invert, or go upside down, while you add four new moves a week. We recommend graduating from Pole 101 first."
+        },
+        {
+          "name": "Pole 301",
+          "level": "High intermediate",
+          "text": "For students who can invert from the floor. We recommend graduating from Pole 201 or having comparable experience."
+        },
+        {
+          "name": "Pole 401",
+          "level": "Advanced",
+          "text": "For students who are comfortable with aerial inverts. You’ll need to have passed Pole 301 or have comparable experience."
+        },
+        {
+          "name": "Pole 501",
+          "level": "Advanced",
+          "text": "For students who are comfortable with Ayesha, handsprings, flips and drops."
+        }
+      ]
+    },
+    {
+      "id": "pole-choreography",
+      "name": "Pole choreography",
+      "intro": "",
+      "image": "/images/heels-stage.webp",
+      "imageAlt": "Dancer in heels suspended upside down on a pole",
+      "classes": [
+        {
+          "name": "Beginner Pole Choreography",
+          "level": "Beginner and up",
+          "text": "Learn a short combo of beginner moves, then take your time smoothing it out to music. Some pole experience helps."
+        },
+        {
+          "name": "Low Flow",
+          "level": "Beginner and up",
+          "text": "Floorwork, musicality and smooth transitions, with no need to lift yourself off the ground. Bring socks and knee pads. Some pole experience helps."
+        },
+        {
+          "name": "Contemporary",
+          "level": "All levels",
+          "text": "Fast-paced contemporary choreography that uses the pole. No pole or dance experience needed. Socks and knee pads recommended."
+        },
+        {
+          "name": "Intermediate Pole Choreography",
+          "level": "Intermediate and up",
+          "text": "A short routine that mixes flow and pole tricks. Heels are welcome but optional. Not for beginners."
+        },
+        {
+          "name": "Heels Choreography",
+          "level": "All levels or intermediate",
+          "text": "Sometimes sassy, sometimes sensual, always fun. The all-levels class covers heels basics, and pole heels are encouraged but optional. The intermediate class requires pole heels. Bring knee pads to both, and leave street heels and exposed metal at home."
+        },
+        {
+          "name": "Jeanette’s Tuesday class",
+          "level": "Varies",
+          "text": "A new theme each week from CHROME’s owner. Check the class title on the schedule for the style and level."
+        }
+      ]
+    },
+    {
+      "id": "aerial",
+      "name": "Aerial",
+      "intro": "",
+      "image": "/images/silks-pose.webp",
+      "imageAlt": "Aerialist in a teal leotard wrapped in purple silks",
+      "classes": [
+        {
+          "name": "Hammock",
+          "level": "Beginner to intermediate",
+          "text": "Hammock 101 teaches three or four moves a week and is a great first aerial class. Hammock Combos links moves into a flow."
+        },
+        {
+          "name": "Lyra (aerial hoop)",
+          "level": "Beginner to advanced",
+          "text": "Start with Lyra 101 or Beginner Lyra, then move up to Lyra 201+. Lyra Combos turns a few tricks into a performance-style routine at any level, though we suggest trying Lyra 101 first."
+        },
+        {
+          "name": "Split silks",
+          "level": "Beginner to intermediate",
+          "text": "Split Silks 101 covers climbs, foot locks and basic inverts. Move on to Split Silks 201/301 when you’re ready. Combos classes focus on linking moves: take the regular class after 101 and the intermediate class after 201. Open Level welcomes everyone, including first-timers."
+        },
+        {
+          "name": "Static trapeze",
+          "level": "Beginner and up",
+          "text": "Trapeze 101 teaches four or five beginner moves a week, and first-timers are welcome. Trapeze Combos links moves into short sequences. Take a few 101 classes first."
+        }
+      ]
+    },
+    {
+      "id": "flexibility",
+      "name": "Flexibility and conditioning",
+      "intro": "",
+      "image": "/images/silks-split.webp",
+      "imageAlt": "Aerialist in a full split between purple silks",
+      "classes": [
+        {
+          "name": "Active Flexibility",
+          "level": "",
+          "text": "Work toward splits, backbends and more open shoulders with active stretching."
+        },
+        {
+          "name": "All Levels Handstands",
+          "level": "All levels",
+          "text": "Practice alignment, balance and flexibility, whether you’re brand new or already kicking up to a wall."
+        },
+        {
+          "name": "Prehab: Injury Prevention and Recovery",
+          "level": "Beginners welcome",
+          "text": "Build strength and stability in the areas pole and aerial students injure most often."
+        }
+      ]
+    },
+    {
+      "id": "open-gym",
+      "name": "Open gym",
+      "intro": "",
+      "image": "",
+      "imageAlt": "",
+      "classes": [
+        {
+          "name": "Open Gym",
+          "level": "Some experience suggested",
+          "text": "Practice what you’ve been working on, at your own pace. An instructor is there to help and spot, but doesn’t teach, so please don’t make this your first class."
+        },
+        {
+          "name": "Aerial Open Gym",
+          "level": "Some experience suggested",
+          "text": "The same idea, for aerial only."
+        }
+      ]
+    }
+  ],
+  "instructors": [
+    {
+      "id": "jeanette",
+      "name": "Jeanette Sealey",
+      "role": "Owner",
+      "groups": [
+        "Pole",
+        "Aerial"
+      ],
+      "classes": "Pole 101/201, Pole 301/401, Pole 401/501, Tuesday theme class, Open Level Split Silks, Aerial Open Gym",
+      "photo": "/images/instructor-jeanette.webp",
+      "photoAlt": "Jeanette mid-dance on one leg, arm raised, against a white backdrop",
+      "photoFocus": "50% 20%",
+      "bio": "Jeanette has a Bachelors of Science in Dance Management and minor in history from Oklahoma City University. She has been dancing since a young age and is classically trained in ballet, tap, and jazz. Jeanette found pole and aerial arts in 2016, beginning at Teaze Dance and Fitness. Now she has years of experience teaching pole, aerial silks, and lyra to youth and adults of diverse backgrounds. Jeanette performs professionally across the region and loves competing, which has taken her to the national stage. She opened CHROME Pole & Aerial in January 2022 and has loved every moment of seeing this community come together. Jeanette credits her wonderful wife Lindsay and amazing friends and family for any successes, like CHROME winning Most Creative Float in the OKC Pridefest Pride Parade!",
+      "credentials": "**Certifications**\n\n- Aerial Physique Level One Certified\n- B.S. in Dance Management\n\n**Awards**\n\n- Globally ranked - 20th, Pole Sport\n- 3rd Place - Competitive Pole Sport, USPSF 2024\n- 3rd Place - Professional Women, PSO U.S. Nationals 2021\n- 1st Place - Championship Level 5, PSO Taurus 2021\n- 3rd Place - All-Star Lyra, Aerialympics Nationals 2022\n- 3rd Place - All-Star Silks, Aerialympics Nationals 2022",
+      "hidden": false
+    },
+    {
+      "id": "mickey",
+      "name": "Mickey",
+      "role": "",
+      "groups": [
+        "Pole",
+        "Aerial",
+        "Flexibility"
+      ],
+      "classes": "Pole 101, Trapeze 101, Prehab",
+      "photo": "/images/instructor-mickey.webp",
+      "photoAlt": "Mickey performing on a pole on stage under blue light",
+      "photoFocus": "52% 40%",
+      "bio": "Mickey grew up performing at the age of 6 and is no stranger to the stage. He started as a self-taught dancer performing in school talent shows and eventually moved into musical theatre while attending Booker T. Washington High School for the Performing and Visual Arts. Mickey started pole dancing in 2021 to learn a new talent that he could display for the talent portion of drag pageants. He has since left the drag world but has continued to learn, grow, and teach within the pole world.",
+      "credentials": "**Certifications**\n\n- Xpert Level 1 Pole\n- Xpert Level 2 Pole\n\n**Awards**\n\n- 3rd place - Championship Level 2, PSO Virgo Virtual 2024\n- 1st place - Championship Level 2, PSO Southwest - Dallas 2024\n- 1st place - Entertainment Level 1, PSO Taurus 2022",
+      "hidden": false
+    },
+    {
+      "id": "blayne",
+      "name": "Blayne",
+      "role": "",
+      "groups": [
+        "Pole",
+        "Aerial"
+      ],
+      "classes": "Pole 201, Pole 301, Contemporary, Beginner Lyra",
+      "photo": "/images/instructor-blayne.webp",
+      "photoAlt": "Blayne posing beside a pole in the studio",
+      "photoFocus": "50% 30%",
+      "bio": "",
+      "credentials": "",
+      "hidden": false
+    },
+    {
+      "id": "scarlett",
+      "name": "Scarlett",
+      "role": "",
+      "groups": [
+        "Pole"
+      ],
+      "classes": "Intermediate Pole Choreography, Heels",
+      "photo": "/images/instructor-scarlett.webp",
+      "photoAlt": "Scarlett holding a pose on the pole on stage under blue light",
+      "photoFocus": "55% 40%",
+      "bio": "Scarlett has been a Chrome Pole and Aerial Studio member since March 2022. At first, she was nervous about attending a class alone, but ultimately, she found a sense of belonging at Chrome. She says through consistent practice within a safe and supportive environment, she has developed a heightened sense of self-awareness and cultivated a newfound sense of confidence. She recommends utilizing the New Student Package and exploring different classes to fully immerse yourself in the studio's uplifting atmosphere. She loves to create a fun and positive atmosphere, so you primarily see her instructing Private Parties, teaching the fundamentals in Beginner Flow, or letting loose in Heels Choreo and Freestyle. When she isn’t at the studio, you can catch her planning her next trip, exploring new music, volunteering around OKC, or playing as the first base woman on a 4x championship-winning kickball team.",
+      "credentials": "**Awards**\n\n- 1st place - Heels Level 3, PSO Southwest - Dallas 2024\n- 3rd place - Heels level 3, PSO Gemini",
+      "hidden": false
+    },
+    {
+      "id": "ashe",
+      "name": "Ashe",
+      "role": "",
+      "groups": [
+        "Pole"
+      ],
+      "classes": "Heels",
+      "photo": "/images/instructor-ashe.webp",
+      "photoAlt": "Ashe in a handstand against the pole",
+      "photoFocus": "50% 60%",
+      "bio": "Ashe is an Oklahoma native and aerial enthusiast. She started classes at Chrome in 2022, and quickly fell in love with the community. In summer 2024 she reached one of her major pole goals by performing and competing live at PSO Southwest - Dallas. You can catch Ashe teaching heels, subbing for multiple classes, and refining her own style as a student herself. Ashe believes in making pole and aerial accessible for everyone, and will work to ensure you feel comfortable, safe, and strong in her classes.",
+      "credentials": "",
+      "hidden": false
+    },
+    {
+      "id": "valerie",
+      "name": "Valerie",
+      "role": "",
+      "groups": [
+        "Pole"
+      ],
+      "classes": "Low Flow",
+      "photo": "",
+      "photoAlt": "",
+      "photoFocus": "50% 30%",
+      "bio": "",
+      "credentials": "",
+      "hidden": false
+    },
+    {
+      "id": "nina",
+      "name": "Nina",
+      "role": "",
+      "groups": [
+        "Aerial"
+      ],
+      "classes": "Hammock Combos, Trapeze Combos",
+      "photo": "/images/instructor-nina.webp",
+      "photoAlt": "Nina upside down in an aerial hammock",
+      "photoFocus": "40% 50%",
+      "bio": "Nina grew up taking jazz, ballet, tap, and drill. While she always appreciated the art of dance, Nina took a long break from dancing to explore other forms of movement. Yoga, Pilates, and Barre took ahold of Nina’s interest in 2016 and soon became her passion. In early January of 2024 Nina became a certified Barre instructor and shortly thereafter became certified as a group fitness instructor through the National Academy of Sports Medicine; she has been teaching Barre and fitness classes ever since. She has a strong focus on active flexibility, functional fitness for all bodies and ages, body mechanics, and safety. Aerial sling has rapidly become Nina’s favorite apparatus and form of personal expression. She loves the freedom of movement that hammock allows— from simple moves to dynamic drops, there are so many stories to tell! Her background in anatomy, body mechanics, and physical movement lends itself to aerial instruction and she is so happy to have found her home at Chrome.",
+      "credentials": "**Certifications**\n\n- NASM Group Fitness Instructor\n- Barre Above Barre Instructor\n- CPR/AED Certified",
+      "hidden": false
+    },
+    {
+      "id": "dylan",
+      "name": "Dylan",
+      "role": "",
+      "groups": [
+        "Aerial"
+      ],
+      "classes": "Split Silks 101, Split Silks 201/301, Split Silks Combos",
+      "photo": "/images/instructor-dylan.webp",
+      "photoAlt": "Dylan performing on bright green split silks",
+      "photoFocus": "50% 20%",
+      "bio": "",
+      "credentials": "",
+      "hidden": false
+    },
+    {
+      "id": "christy",
+      "name": "Christy",
+      "role": "",
+      "groups": [
+        "Aerial"
+      ],
+      "classes": "Beginner/Intermediate Split Silks, Intermediate Split Silks Combos",
+      "photo": "/images/instructor-christy.webp",
+      "photoAlt": "Christy upside down in green silks spread like wings",
+      "photoFocus": "50% 45%",
+      "bio": "Christy Bates is a mom of 2 and has been taking aerial classes for 8 years. She was initially looking for a hobby during motherhood, fell in love and never stopped! She did her first aerial competition in 2019 at 33 years old. Since then, has placed 2nd in two categories. In between that, she co-opened Scissortail Flying Company, LLC to perform at events and festivals here in the metro. Teaching what she knows is a passion in life and in the summer of 2024 she decided to share that knowledge by becoming an aerial coach.",
+      "credentials": "",
+      "hidden": false
+    },
+    {
+      "id": "cat",
+      "name": "Cat",
+      "role": "",
+      "groups": [
+        "Aerial"
+      ],
+      "classes": "Lyra 101, Lyra 201+, Lyra Combos",
+      "photo": "",
+      "photoAlt": "",
+      "photoFocus": "50% 30%",
+      "bio": "",
+      "credentials": "",
+      "hidden": false
+    },
+    {
+      "id": "sage",
+      "name": "Sage",
+      "role": "",
+      "groups": [
+        "Aerial"
+      ],
+      "classes": "Hammock 101",
+      "photo": "",
+      "photoAlt": "",
+      "photoFocus": "50% 30%",
+      "bio": "",
+      "credentials": "",
+      "hidden": false
+    },
+    {
+      "id": "erin",
+      "name": "Erin",
+      "role": "",
+      "groups": [
+        "Flexibility"
+      ],
+      "classes": "Active Flexibility, Handstands",
+      "photo": "",
+      "photoAlt": "",
+      "photoFocus": "50% 30%",
+      "bio": "",
+      "credentials": "",
+      "hidden": false
+    },
+    {
+      "id": "tressa",
+      "name": "Tressa",
+      "role": "",
+      "groups": [
+        "Pole"
+      ],
+      "classes": "Pole 301, Pole Boost: Climbs and Inversions",
+      "photo": "/images/instructor-tressa.webp",
+      "photoAlt": "Tressa smiling beside a pole",
+      "photoFocus": "50% 20%",
+      "bio": "Tressa was introduced to pole fitness in January of 2016. Having been weight training for a couple years prior, she thought pole would be a novel way to challenge herself, but it turned out to be so much more. Pole fitness gave her a new level of bodily awareness, surrounded her in a supportive community, and has been a creative outlet for her ever since. In 2018, she became a personal trainer as a part time job, and shortly thereafter started teaching pole fitness classes in her free time. She has been a student at Chrome Pole and Aerial since October of 2022, and is so excited to share her love of pole fitness as a Sub Instructor!",
+      "credentials": "",
+      "hidden": true
+    },
+    {
+      "id": "micah",
+      "name": "Micah",
+      "role": "",
+      "groups": [
+        "Aerial"
+      ],
+      "classes": "Aerial Hammock Combos",
+      "photo": "/images/instructor-micah.webp",
+      "photoAlt": "Micah reclining in an aerial hammock",
+      "photoFocus": "50% 30%",
+      "bio": "",
+      "credentials": "",
+      "hidden": true
+    },
+    {
+      "id": "courtney",
+      "name": "Courtney",
+      "role": "",
+      "groups": [
+        "Aerial"
+      ],
+      "classes": "Aerial Lyra 101, Aerial Lyra 201+, Aerial Conditioning",
+      "photo": "",
+      "photoAlt": "",
+      "photoFocus": "50% 30%",
+      "bio": "",
+      "credentials": "",
+      "hidden": true
+    }
+  ]
+}

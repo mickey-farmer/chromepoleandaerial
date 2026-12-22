@@ -1,0 +1,56 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { mkdtemp, readFile, readdir } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { build } from '../build.mjs';
+import { renderPage, safeHref } from '../src/render.js';
+
+const content = JSON.parse(await readFile(new URL('../content/content.json', import.meta.url), 'utf8'));
+
+for (const base of ['', '/chromepoleandaerial']) {
+  test(`every internal link, photo and anchor works with base "${base}"`, async () => {
+    const out = await mkdtemp(join(tmpdir(), 'chrome-site-'));
+    await build({ out, base, sha: 'abc' });
+    const files = (await readdir(out, { recursive: true })).filter((f) => f.endsWith('.html') && !f.startsWith('admin'));
+    assert.ok(files.length > 20);
+    for (const file of files) {
+      const html = await readFile(join(out, file), 'utf8');
+      const links = [...html.matchAll(/(?:href|src)="(\/[^"]*)"/g), ...html.matchAll(/url=(\/[^"]*)"/g)].map((m) => m[1]);
+      for (const link of links) {
+        assert.ok(link.startsWith(`${base}/`), `${file}: ${link}`);
+        const [path, hash] = link.slice(base.length).split('#');
+        const target = join(out, path.endsWith('/') ? `${path}index.html` : path);
+        assert.ok(existsSync(target), `${file} links to missing ${link}`);
+        if (hash && !link.includes('/instructors/')) assert.ok((await readFile(target, 'utf8')).includes(`id="${hash}"`), `${file}: no #${hash}`);
+      }
+      assert.ok((html.match(/<h1/g) ?? []).length <= 1, `${file} has more than one h1`);
+    }
+    assert.equal(JSON.parse(await readFile(join(out, 'version.json'), 'utf8')).sha, 'abc');
+  });
+}
+
+test('typed text can never become code', () => {
+  const nasty = '<img src=x onerror=alert(1)>"\'';
+  const evil = JSON.parse(JSON.stringify(content), (k, v) => (typeof v === 'string' && !['type', 'slug', 'momenceId', 'href', 'until', 'id'].includes(k) ? `${v}${nasty}` : v));
+  for (const page of evil.pages) {
+    const html = renderPage(evil, page, {});
+    assert.ok(!html.includes('<img src=x'), page.slug);
+    assert.ok(!/<[^>]*\sonerror=alert\(1\)>"/.test(html), page.slug);
+  }
+  for (const bad of ['javascript:alert(1)', ' JavaScript:alert(1)', '//evil.example', '/\\evil.example', 'data:text/html,x']) assert.equal(safeHref(bad), '#');
+  const page = { slug: 'x', title: 'x', description: '', sections: [{ type: 'text', heading: '', text: '[a](javascript:alert) [b](https://x.test/?a=1&b=2"onclick=x)' }] };
+  const html = renderPage(content, page, {});
+  assert.ok(!html.includes('javascript:alert'));
+  assert.ok(!html.includes('"onclick=x'));
+});
+
+test('hidden people and an expired announcement stay off the site', () => {
+  const c = structuredClone(content);
+  c.instructors[0].hidden = true;
+  c.site.announcement = { ...c.site.announcement, show: true, text: 'OLD NEWS', until: '2020-01-01' };
+  const html = renderPage(c, c.pages.find((p) => p.slug === 'instructors'), {});
+  assert.ok(!html.includes(`id="${c.instructors[0].id}"`));
+  assert.ok(!html.includes('OLD NEWS'));
+});

@@ -1,0 +1,17 @@
+# Settings for the save service (Cloudflare Workers). None of these are secret.
+name = "chrome-site-editor"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[vars]
+GITHUB_REPO = "mickey-farmer/chromepoleandaerial"
+GITHUB_BRANCH = "main"
+# Web addresses the editor may be opened from.
+ALLOWED_ORIGINS = "https://chromepoleandaerial.com,https://www.chromepoleandaerial.com,https://mickey-farmer.github.io"
+# From Google Cloud. Must match admin/config.js.
+GOOGLE_CLIENT_ID = ""
+
+# Three secrets are stored with `npx wrangler secret put NAME`, never in this file:
+#   ALLOWED_EMAILS   who may edit, separated by commas
+#   GITHUB_TOKEN     fine-grained token: this repository only, Contents read and write
+#   SESSION_SECRET   any long random text
