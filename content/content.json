@@ -121,7 +121,7 @@
               "style": "primary"
             }
           ],
-          "tone": "red"
+          "tone": "blush"
         },
         {
           "type": "cards",
@@ -427,6 +427,16 @@
           ]
         },
         {
+          "type": "hero",
+          "hidden": false,
+          "heading": "Aerial Apparatuses",
+          "text": "Split silks\n\nLyra (Aerial Hoop)\n\nHammock\n\nTrapeze\n\nFlying Pole",
+          "buttons": [],
+          "image": "/images/uploads/screenshot-2026-12-22-at-9-31-54-pm-mxzkwkj4.jpg",
+          "imageAlt": "An aerial studio with split silks hanging from the celining. ",
+          "imageFocus": "50% 50%"
+        },
+        {
           "type": "split",
           "hidden": false,
           "heading": "Always double check",
@@ -505,7 +515,7 @@
           "type": "callout",
           "hidden": false,
           "heading": "Come see it in person",
-          "text": "You’re welcome to stop by and look around.",
+          "text": "Stop by during our class hours and take a look around",
           "buttons": [
             {
               "label": "Get directions",
