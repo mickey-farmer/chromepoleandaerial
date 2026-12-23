@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import { renderPage } from '../src/render.js';
 import { findProblem } from '../src/validate.js';
-import { builtIn, contrast, fromTwoColors, keepThemes, themeHead, themeOn } from '../src/themes.js';
+import { builtIn, contrast, fromTwoColors, keepThemes, onColor, themeHead, themeOn } from '../src/themes.js';
 
 const content = JSON.parse(await readFile(new URL('../content/content.json', import.meta.url), 'utf8'));
 const custom = { id: 'custom-a', name: 'Recital', main: '#336699', soft: '#ddeeff' };
@@ -71,4 +71,23 @@ test('custom themes survive earlier versions and other people’s changes', () =
   assert.deepEqual(keepThemes(other, now).site.theme.custom.map((t) => t.id), ['custom-b', 'custom-a']);
   const deleted = structuredClone(content);
   assert.deepEqual(keepThemes(deleted, now, ['custom-a']).site.theme.custom, []);
+});
+
+test('the announcement is readable on any background color', () => {
+  const levels = ['00', '33', '66', '80', '99', 'cc', 'ff'];
+  for (const r of levels) for (const g of levels) for (const b of levels) {
+    const { fill, text } = onColor(`#${r}${g}${b}`);
+    assert.ok(contrast(fill, text) >= 4.5, `#${r}${g}${b}`);
+  }
+});
+
+test('size and color choices reach the page, and anything else is ignored', () => {
+  const c = structuredClone(content);
+  c.site.announcement = { show: true, text: 'Hi', until: '', tone: 'custom', color: '#336699', size: 'xl' };
+  Object.assign(c.pages[0].sections[1], { textSize: 'large', space: 'small', photoSize: '"><script>' });
+  const html = renderPage(c, c.pages[0]);
+  assert.match(html, /class="bar tone-custom size-xl" style="--fill:#336699;color:#fbf9f8"/);
+  assert.match(html, /class="section s-callout[^"]* text-large space-small"/);
+  Object.assign(c.site.announcement, { color: '"><script>x', size: '"><script>x', tone: 'custom' });
+  assert.ok(!renderPage(c, c.pages[0]).includes('<script>x'));
 });

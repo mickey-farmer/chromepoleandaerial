@@ -4,7 +4,7 @@
 
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 import { curriculumHtml, studioDate } from './curriculum.js';
-import { themeHead } from './themes.js';
+import { isColor, onColor, themeHead } from './themes.js';
 
 export const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => escapes[c]);
 
@@ -296,6 +296,15 @@ function badges(list, h) {
 }
 
 export const tones = ['blush', 'peach', 'red', 'black'];
+const oneOf = (value, options, name) => (options.includes(value) ? ` ${name}-${value}` : '');
+const sizes = ['small', 'large'];
+const sizing = (s) => oneOf(s.textSize, sizes, 'text') + oneOf(s.space, sizes, 'space') + oneOf(s.photoSize, sizes, 'photo');
+
+function announcement(a, h) {
+  const own = a.tone === 'custom' ? onColor(isColor(a.color) ? a.color : '#f3c5bb') : null;
+  return `<div class="bar${own ? ' tone-custom' : oneOf(a.tone, tones, 'tone')}${oneOf(a.size, ['small', 'large', 'xl'], 'size')}"${own ? ` style="--fill:${own.fill};color:${own.text}"` : ''} data-until="${esc(a.until)}" data-edit="settings:announcement"><p>${h.inline(a.text)}${a.label ? ` <a href="${esc(h.url(a.href))}"${external(a.href)}>${esc(a.label)}</a>` : ''}</p></div>`;
+}
+
 export const sectionTypes = Object.keys(sections);
 
 export function renderBody(content, page, ctx = {}) {
@@ -319,7 +328,7 @@ export function renderBody(content, page, ctx = {}) {
     if (!id || ids.has(id)) id = `section-${i + 1}`;
     ids.add(id);
     const level = n === 0 ? 1 : 2;
-    const html = `<section id="${id}" class="section s-${s.type}${tones.includes(s.tone) ? ` toned tone-${s.tone}` : ''}"${s.type === 'week' && !ctx.preview && !curriculumHtml(content.site.curriculum) ? ' hidden' : ''} data-edit="section:${i}">${sections[s.type](s, { h, level, content, ctx })}</section>\n`;
+    const html = `<section id="${id}" class="section s-${s.type}${tones.includes(s.tone) ? ` toned tone-${s.tone}` : ''}${sizing(s)}"${s.type === 'week' && !ctx.preview && !curriculumHtml(content.site.curriculum) ? ' hidden' : ''} data-edit="section:${i}">${sections[s.type](s, { h, level, content, ctx })}</section>\n`;
     if (s.tab?.trim()) return addToTab(tabs, s.tab.trim(), id, html);
     closeTabs();
     main += html;
@@ -328,7 +337,7 @@ export function renderBody(content, page, ctx = {}) {
   return `
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" data-edit="settings:menu">
-  <a class="logo${tinted ? ' logo-tinted' : ''}"${tinted ? ` style="--logo:url(${esc(h.asset(site.logo))})"` : ''} href="${esc(h.url('/'))}"><img src="${esc(h.asset(site.logo))}" alt="${esc(site.name)}, home" width="640" height="362"></a>
+  <a class="logo${tinted ? ' logo-tinted' : ''}${oneOf(site.logoSize, sizes, 'logo')}"${tinted ? ` style="--logo:url(${esc(h.asset(site.logo))})"` : ''} href="${esc(h.url('/'))}"><img src="${esc(h.asset(site.logo))}" alt="${esc(site.name)}, home" width="640" height="362"></a>
   <nav class="menu" aria-label="Main">${site.menu.map(link).join('')}</nav>
   <a class="button top-button" href="${esc(h.url(site.menuButton.href))}"${external(site.menuButton.href)}>${esc(site.menuButton.label)}</a>
   <p class="top-social">${site.social.map(link).join('')}</p>
@@ -337,7 +346,7 @@ export function renderBody(content, page, ctx = {}) {
   <a class="button" href="${esc(h.url(site.menuButton.href))}"${external(site.menuButton.href)}>${esc(site.menuButton.label)}</a>
   <details class="mobile-menu"><summary><span>Menu</span></summary><nav aria-label="Mobile"><div class="big-links">${site.menu.map(link).join('')}</div>${site.footerLinks.map(link).join('')}</nav></details>
 </div>
-${showBar ? `<div class="bar" data-until="${esc(a.until)}" data-edit="settings:announcement"><p>${h.inline(a.text)}${a.label ? ` <a href="${esc(h.url(a.href))}"${external(a.href)}>${esc(a.label)}</a>` : ''}</p></div>` : ''}
+${showBar ? announcement(a, h) : ''}
 <main id="main">${main}</main>
 <footer class="foot" data-edit="settings:contact">
   <div class="wrap foot-grid">

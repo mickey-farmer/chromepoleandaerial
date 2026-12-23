@@ -1,7 +1,7 @@
 import { config } from './config.js';
 import { renderPage, richHtml, slugify } from './render.js';
 import { findProblem } from './validate.js';
-import { classGroup, instructor, pageFields, season, sectionKinds, settings } from './schema.js';
+import { classGroup, instructor, pageFields, season, sectionKinds, settings, sizeFields } from './schema.js';
 import { studioDate } from './curriculum.js';
 import { builtIn, customThemes, findTheme, fromTwoColors, isColor, keepThemes, themeOn } from './themes.js';
 
@@ -155,7 +155,7 @@ const inputs = {
   date(obj, f, id) { return h('input', { id, type: 'date', value: obj[f.key] ?? '', oninput: (e) => { obj[f.key] = e.target.value; changed(); } }); },
   plain(obj, f, id) { return h('textarea', { id, rows: 2, oninput: (e) => { obj[f.key] = e.target.value; changed(); } }, obj[f.key] ?? ''); },
   lines(obj, f, id) { return h('textarea', { id, rows: 3, oninput: (e) => { obj[f.key] = e.target.value.split('\n').map((l) => l.trim()).filter(Boolean); changed(); } }, (obj[f.key] ?? []).join('\n')); },
-  choice(obj, f, id) { return h('select', { id, onchange: (e) => { obj[f.key] = e.target.value; changed(); } }, f.options.map(([v, l]) => h('option', { value: v, selected: obj[f.key] === v }, l))); },
+  choice(obj, f, id) { return h('select', { id, onchange: (e) => { obj[f.key] = e.target.value; changed(); } }, f.options.map(([v, l]) => h('option', { value: v, selected: (obj[f.key] ?? '') === v }, l))); },
   theme(obj, f, id) { return h('select', { id, onchange: (e) => { obj[f.key] = e.target.value; showTheme(obj[f.key]); } }, themeChoices().map((t) => h('option', { value: t.id, selected: obj[f.key] === t.id }, t.name))); },
   monthday: monthDayInput,
   color: colorInput,
@@ -180,11 +180,12 @@ function monthDayInput(obj, f, id) {
 
 /** A color picker with a box for typing or pasting a code. */
 function colorInput(obj, f, id) {
+  const start = obj[f.key] ?? f.start;
   const set = (value) => { obj[f.key] = value.toLowerCase(); changed(); };
-  const picker = h('input', { type: 'color', 'aria-label': `${f.label}, picker`, value: obj[f.key], oninput: (e) => { code.value = e.target.value; set(e.target.value); } });
-  const code = h('input', { id, type: 'text', spellcheck: 'false', maxlength: '7', value: obj[f.key],
+  const picker = h('input', { type: 'color', 'aria-label': `${f.label}, picker`, value: start, oninput: (e) => { code.value = e.target.value; set(e.target.value); } });
+  const code = h('input', { id, type: 'text', spellcheck: 'false', maxlength: '7', value: start,
     oninput: (e) => { const v = `#${e.target.value.trim().replace(/^#/, '')}`; if (isColor(v)) { picker.value = v; set(v); } },
-    onblur: (e) => { e.target.value = obj[f.key]; } });
+    onblur: (e) => { e.target.value = obj[f.key] ?? f.start; } });
   return h('div', { class: 'color' }, picker, code);
 }
 
@@ -270,7 +271,16 @@ export function toText(root) {
   return blocks.filter(Boolean).join('\n\n');
 }
 
+let conditions = []; // fields that only show for certain choices
+const checkConditions = () => { for (const { el, obj, when } of conditions) el.hidden = !when(obj); };
+
 function field(obj, f) {
+  const el = makeField(obj, f);
+  if (f.when) { conditions.push({ el, obj, when: f.when }); el.hidden = !f.when(obj); }
+  return el;
+}
+
+function makeField(obj, f) {
   if (f.type === 'list') return listField(obj, f);
   if (f.type === 'image') return imageField(obj, f);
   if (f.type === 'group') return h('fieldset', {}, h('legend', {}, f.label), f.fields.map((x) => field(obj[f.key], x)));
@@ -445,6 +455,7 @@ function pageForm(page, index) {
       const title = () => `${s.heading || kind.name}${s.hidden ? ' (hidden)' : ''}`;
       return expander(s, title, [
         h('p', { class: 'hint' }, kind.note ?? kind.name), kind.fields.map((f) => field(s, f)),
+        h('details', { class: 'sizes' }, h('summary', {}, 'Size and spacing'), h('div', { class: 'size-grid' }, sizeFields(s.type).map((f) => field(s, f)))),
         field(s, { key: 'tab', label: 'Tab name (optional). Neighboring sections with tab names become tabs', type: 'text' }),
         field(s, { key: 'hidden', label: 'Hide this section', type: 'toggle' }),
         itemTools(page.sections, i, 'section', 'Removed the section.')], { class: 'item section-item', id: `section-${i}`, onfocusin: () => focusSection(i) });
@@ -554,6 +565,7 @@ const needsDates = () => (content.site.curriculum?.through || '') < studioDate(n
 
 function draw() {
   drawNav();
+  conditions = [];
   const { kind, index } = view;
   let form;
   if (kind === 'page') form = pageForm(content.pages[index], index);
@@ -764,7 +776,7 @@ function buildShell() {
   const device = (label, value) => h('button', { type: 'button', 'aria-pressed': String(phone === value), onclick: (e) => { phone = value; for (const b of e.target.parentElement.children) b.setAttribute('aria-pressed', String(b === e.target)); sizePreview(); } }, label);
   ui = {
     nav: h('nav', { class: 'nav', 'aria-label': 'What to edit' }),
-    form: h('main', { class: 'form' }),
+    form: h('main', { class: 'form', onchange: checkConditions }),
     frame: h('iframe', { title: 'Preview of the website' }),
     state: h('span', { class: 'state', role: 'status' }),
     showing: h('span', { class: 'hint' }, 'Click anything to edit it'),

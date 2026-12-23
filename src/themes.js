@@ -59,6 +59,14 @@ export function fromTwoColors({ id, name, main, soft: pale }) {
   };
 }
 
+/** Text that can be read on any background color. In-between colors shift slightly to make room. */
+export function onColor(color) {
+  const dark = '#231e1f';
+  const pale = '#fbf9f8';
+  const text = contrast(color, dark) >= contrast(color, pale) ? dark : pale;
+  return { fill: until(color, text === dark ? pale : dark, (c) => contrast(c, text) >= 4.6), text };
+}
+
 /* ---------- Choosing a theme ---------- */
 
 export const customThemes = (settings) => (Array.isArray(settings?.custom) ? settings.custom.filter((t) => /^[a-z0-9-]+$/.test(t?.id ?? '')) : []);

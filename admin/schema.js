@@ -5,6 +5,14 @@ const heading = { key: 'heading', label: 'Heading', type: 'text' };
 const text = { key: 'text', label: 'Text', type: 'rich' };
 const link = { key: 'href', label: 'Goes to', type: 'link' };
 const image = (more = {}) => ({ key: 'image', alt: 'imageAlt', label: 'Photo', type: 'image', ...more });
+const threeSizes = [['small', 'Smaller'], ['', 'Normal'], ['large', 'Larger']];
+const noText = ['photo', 'schedule', 'appointments', 'classList', 'instructorList'];
+/** The "Size and spacing" choices that make sense for a kind of section. */
+export const sizeFields = (type) => [
+  !noText.includes(type) && { key: 'textSize', label: 'Text', type: 'choice', options: threeSizes },
+  ['hero', 'split', 'cards', 'steps', 'photo'].includes(type) && { key: 'photoSize', label: type === 'cards' || type === 'steps' ? 'Photos' : 'Photo', type: 'choice', options: threeSizes },
+  !['poster', 'schedule'].includes(type) && { key: 'space', label: 'Space above and below', type: 'choice', options: [['small', 'Less'], ['', 'Normal'], ['large', 'More']] },
+].filter(Boolean);
 const buttons = {
   key: 'buttons', label: 'Buttons', type: 'list', item: 'button', title: 'label',
   blank: { label: 'New button', href: '/book-a-class', style: 'primary' },
@@ -79,7 +87,10 @@ export const settings = [
     { key: 'show', label: 'Show the announcement', type: 'toggle' },
     { key: 'text', label: 'Message', type: 'text' },
     { key: 'label', label: 'Link text', type: 'text' }, link,
-    { key: 'until', label: 'Last day to show it (blank keeps it up)', type: 'date' }] },
+    { key: 'until', label: 'Last day to show it (blank keeps it up)', type: 'date' },
+    { key: 'tone', label: 'Background', type: 'choice', options: [['', 'Match the theme'], ['blush', 'Pale'], ['peach', 'Soft color'], ['red', 'Strong color'], ['black', 'Dark'], ['custom', 'My own color']] },
+    { key: 'color', label: 'My own color (the text switches between dark and light so it’s readable)', type: 'color', start: '#f3c5bb', when: (a) => a.tone === 'custom' },
+    { key: 'size', label: 'Size', type: 'choice', options: [['small', 'Slim'], ['', 'Normal'], ['large', 'Large'], ['xl', 'Extra large']] }] },
   { id: 'curriculum', name: 'Curriculum calendar', at: 'curriculum',
     note: 'The website works out the week from these dates. Each weekday keeps its own count and skips days off, so if you close on a Monday, Mondays run a week behind from then on.',
     fields: [
@@ -106,10 +117,11 @@ export const settings = [
     { key: 'badges', label: 'Badges', type: 'list', item: 'badge', title: 'label', blank: { label: 'New badge', icon: 'none', image: '' }, fields: [
       { key: 'label', label: 'Words', type: 'text' },
       { key: 'icon', label: 'Icon', type: 'choice', options: [['none', 'Words only'], ['woman', 'Woman symbol'], ['rainbow', 'Rainbow heart'], ['image', 'My own picture']] },
-      { key: 'image', label: 'My own picture (used when Icon is set to it)', type: 'image' }] }] },
+      { key: 'image', label: 'My own picture', type: 'image', when: (b) => b.icon === 'image' }] }] },
   { id: 'studio', name: 'Logo and Momence', fields: [
     { key: 'name', label: 'Studio name', type: 'text' },
     { key: 'logo', label: 'Logo', type: 'image' },
+    { key: 'logoSize', label: 'Logo size', type: 'choice', options: threeSizes },
     { key: 'shareImage', label: 'Photo shown when someone shares the site', type: 'image' },
     { key: 'momenceId', label: 'Momence studio number', type: 'text' }] },
 ];
