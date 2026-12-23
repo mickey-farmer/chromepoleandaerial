@@ -14,18 +14,21 @@ const buttons = {
   ],
 };
 
+const tone = { key: 'tone', label: 'Background', type: 'choice', options: [['', 'White'], ['blush', 'Blush'], ['peach', 'Peach'], ['red', 'Red'], ['black', 'Black']] };
+
 export const sectionKinds = {
+  poster: { name: 'Big opening with a cut-out photo', fields: [heading, text, buttons, image()], note: 'This looks best with a photo that has its background removed, saved as a PNG. On an iPhone, press and hold the person in a photo to lift them out.', blank: { heading: 'New headline', text: '', buttons: [], image: '', imageAlt: '' } },
   hero: { name: 'Big photo and headline', fields: [heading, text, buttons, image({ focus: 'imageFocus' })], blank: { heading: 'New headline', text: '', buttons: [], image: '', imageAlt: '', imageFocus: '50% 50%' } },
   intro: { name: 'Page title', fields: [heading, text, buttons], blank: { heading: 'New title', text: '', buttons: [] } },
-  text: { name: 'Text', fields: [heading, text], blank: { heading: 'New heading', text: 'Write something here.' } },
-  split: { name: 'Text beside a photo', fields: [heading, text, buttons, image({ focus: 'imageFocus' }), { key: 'imageSide', label: 'Photo side', type: 'choice', options: [['right', 'Right'], ['left', 'Left']] }, { key: 'wholeImage', label: 'Show the whole photo without cropping', type: 'toggle' }], blank: { heading: 'New heading', text: 'Write something here.', buttons: [], image: '', imageAlt: '', imageFocus: '50% 50%', imageSide: 'right', wholeImage: false } },
-  cards: { name: 'Photo cards', fields: [heading, text, { key: 'cards', label: 'Cards', type: 'list', item: 'card', title: 'title', blank: { title: 'New card', text: '', image: '', imageAlt: '', href: '/classes' }, fields: [{ key: 'title', label: 'Title', type: 'text' }, { key: 'text', label: 'Text', type: 'plain' }, image(), link] }], blank: { heading: 'New heading', text: '', cards: [] } },
-  features: { name: 'Short points in columns', fields: [heading, text, { key: 'items', label: 'Points', type: 'list', item: 'point', title: 'title', blank: { title: 'New point', text: '' }, fields: [{ key: 'title', label: 'Title', type: 'text' }, text] }], blank: { heading: 'New heading', text: '', items: [{ title: 'New point', text: '' }] } },
-  callout: { name: 'Highlighted strip', fields: [heading, text, buttons], blank: { heading: 'New heading', text: '', buttons: [], tone: 'blush' } },
-  height: { name: 'Pole height drawing', fields: [heading, text, { key: 'poleFeet', label: 'Pole height in feet', type: 'number' }, { key: 'markerFeet', label: 'Comparison height in feet', type: 'number' }, { key: 'markerLabel', label: 'Comparison label', type: 'text' }, { key: 'specs', label: 'Facts', type: 'list', item: 'fact', title: 'label', blank: { value: '1', label: 'New fact' }, fields: [{ key: 'value', label: 'Number', type: 'text' }, { key: 'label', label: 'What it is', type: 'text' }] }, buttons], blank: { heading: 'New heading', text: '', poleFeet: 14.5, markerFeet: 5.5, markerLabel: 'Most of us', specs: [], buttons: [] } },
+  text: { name: 'Text', fields: [heading, text, tone], blank: { heading: 'New heading', text: 'Write something here.' } },
+  split: { name: 'Text beside a photo', fields: [heading, text, buttons, image({ focus: 'imageFocus' }), { key: 'imageSide', label: 'Photo side', type: 'choice', options: [['right', 'Right'], ['left', 'Left']] }, { key: 'wholeImage', label: 'Show the whole photo without cropping', type: 'toggle' }, tone], blank: { heading: 'New heading', text: 'Write something here.', buttons: [], image: '', imageAlt: '', imageFocus: '50% 50%', imageSide: 'right', wholeImage: false } },
+  cards: { name: 'Photo cards', fields: [heading, text, { key: 'cards', label: 'Cards', type: 'list', item: 'card', title: 'title', blank: { title: 'New card', text: '', image: '', imageAlt: '', href: '/classes' }, fields: [{ key: 'title', label: 'Title', type: 'text' }, { key: 'text', label: 'Text', type: 'plain' }, image(), link] }, tone], blank: { heading: 'New heading', text: '', cards: [] } },
+  features: { name: 'Short points in columns', fields: [heading, text, { key: 'items', label: 'Points', type: 'list', item: 'point', title: 'title', blank: { title: 'New point', text: '' }, fields: [{ key: 'title', label: 'Title', type: 'text' }, text] }, tone], blank: { heading: 'New heading', text: '', items: [{ title: 'New point', text: '' }] } },
+  callout: { name: 'Highlighted strip', fields: [heading, text, buttons, tone], blank: { heading: 'New heading', text: '', buttons: [], tone: 'blush' } },
+  height: { name: 'Pole height drawing', fields: [heading, text, { key: 'poleFeet', label: 'Pole height in feet', type: 'number' }, { key: 'markerFeet', label: 'Comparison height in feet', type: 'number' }, { key: 'markerLabel', label: 'Comparison label', type: 'text' }, { key: 'specs', label: 'Facts', type: 'list', item: 'fact', title: 'label', blank: { value: '1', label: 'New fact' }, fields: [{ key: 'value', label: 'Number', type: 'text' }, { key: 'label', label: 'What it is', type: 'text' }] }, buttons, tone], blank: { heading: 'New heading', text: '', poleFeet: 14.5, markerFeet: 5.5, markerLabel: 'Most of us', specs: [], buttons: [] } },
   steps: { name: 'Picture steps', fields: [heading, text, { key: 'steps', label: 'Steps', type: 'list', item: 'step', title: 'text', blank: { image: '', imageAlt: '', text: 'New step' }, fields: [image(), { key: 'text', label: 'Instruction', type: 'plain' }] }], blank: { heading: 'New heading', text: '', steps: [] } },
   photo: { name: 'Wide photo', fields: [image(), { key: 'caption', label: 'Caption', type: 'text' }], blank: { image: '', imageAlt: '', caption: '' } },
-  quote: { name: 'Student quote', fields: [{ key: 'text', label: 'Quote (quotation marks are added for you)', type: 'plain' }, { key: 'name', label: 'Who said it', type: 'text' }], blank: { text: 'What they said.', name: '' } },
+  quote: { name: 'Student quote', fields: [{ key: 'text', label: 'Quote (quotation marks are added for you)', type: 'plain' }, { key: 'name', label: 'Who said it', type: 'text' }, tone], blank: { text: 'What they said.', name: '' } },
   prices: { name: 'Price list', fields: [heading, text, { key: 'groups', label: 'Price groups', type: 'list', item: 'price group', title: 'name', blank: { name: 'New group', note: '', rows: [] }, fields: [{ key: 'name', label: 'Name', type: 'text' }, { key: 'rows', label: 'Prices', type: 'list', item: 'price', title: 'name', blank: { name: 'New item', price: '$0' }, fields: [{ key: 'name', label: 'Item', type: 'text' }, { key: 'price', label: 'Price', type: 'text' }] }, { key: 'note', label: 'Small print', type: 'plain' }] }], blank: { heading: 'Prices', text: '', groups: [] } },
   faqs: { name: 'Questions and answers', fields: [heading, { key: 'items', label: 'Questions', type: 'list', item: 'question', title: 'q', blank: { q: 'New question?', a: '' }, fields: [{ key: 'q', label: 'Question', type: 'text' }, { key: 'a', label: 'Answer', type: 'rich' }] }], blank: { heading: 'Questions', items: [] } },
   schedule: { name: 'Momence class schedule', fields: [heading, text], note: 'Classes, times and prices in the schedule come from Momence. Change them there.', blank: { heading: '', text: '' } },
@@ -36,9 +39,10 @@ export const sectionKinds = {
 };
 
 export const classGroup = {
-  blank: { id: '', name: 'New class type', intro: '', image: '', imageAlt: '', classes: [] },
+  blank: { id: '', name: 'New class type', tab: '', intro: '', image: '', imageAlt: '', classes: [] },
   fields: [
     { key: 'name', label: 'Name', type: 'text' },
+    { key: 'tab', label: 'Tab on the Classes page (class types with the same tab name share it)', type: 'text' },
     { key: 'intro', label: 'Introduction', type: 'rich' },
     { key: 'classes', label: 'Classes', type: 'list', item: 'class', title: 'name', blank: { name: 'New class', level: '', text: '' }, fields: [
       { key: 'name', label: 'Class name', type: 'text' }, { key: 'level', label: 'Level', type: 'text' }, { key: 'text', label: 'Description', type: 'rich' }] },

@@ -92,7 +92,31 @@ const external = (href) => (/^https?:/i.test(String(href)) ? ' target="_blank" r
 const heading = (text, level = 2) => (text ? `<h${level}>${esc(text)}</h${level}>` : '');
 const embedNote = (text) => `<div class="embed-note">${esc(text)}</div>`;
 
+// Each word sits in its own box so the poster headline can rise into place.
+const words = (text) => String(text ?? '').split(/\s+/).filter(Boolean)
+  .map((w, i) => `<span class="word"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
+
+function addToTab(tabs, name, id, html) {
+  const tab = tabs.find((t) => t.name === name);
+  if (tab) tab.html += html;
+  else tabs.push({ name, id, html });
+}
+
+// site.js switches the tabs. Without it, and in the editor, everything shows.
+const tabset = (tabs, ctx) => (tabs.length < 2 ? tabs.map((t) => t.html).join('') : `
+<div class="tabset">
+  <nav class="tabs" aria-label="On this page">${tabs.map((t, n) => `<a href="#${esc(t.id)}"${n || ctx.preview ? '' : ' class="current"'}>${esc(t.name)}</a>`).join('')}</nav>
+  ${tabs.map((t, n) => `<div class="tab-panel"${n && !ctx.preview ? ' hidden' : ''}>${t.html}</div>`).join('')}
+  ${ctx.preview ? '' : '<noscript><style>.tab-panel[hidden] { display: block; }</style></noscript>'}
+</div>`);
+
 const sections = {
+  poster: (s, { h, level }) => `
+    <div class="poster">
+      <div class="poster-art">${h.img(s.image, s.imageAlt, { eager: true, sizes: '(min-width: 1100px) 45vw, 90vw' })}</div>
+      <div class="poster-copy">${s.heading ? `<h${level}>${words(s.heading)}</h${level}>` : ''}<div class="poster-more"><div class="lead">${h.rich(s.text)}</div>${h.buttons(s.buttons)}</div></div>
+    </div>`,
+
   hero: (s, { h, level }) => `
     <div class="wrap hero-grid">
       <div class="hero-copy">${heading(s.heading, level)}<div class="lead">${h.rich(s.text)}</div>${h.buttons(s.buttons)}</div>
@@ -131,16 +155,17 @@ const sections = {
       `<span class="tick${i % 5 === 0 ? ' tick-major' : ''}" style="bottom:${((i / feet) * 100).toFixed(2)}%">${i % 5 === 0 && i > 0 ? `<b>${i}</b>` : ''}</span>`).join('');
     return `
     <div class="wrap height-grid">
-      <div class="height-copy">${heading(s.heading, level)}${h.rich(s.text)}
-        ${s.specs?.length ? `<dl class="specs">${s.specs.map((x) => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.value)}</dd></div>`).join('')}</dl>` : ''}
-        ${h.buttons(s.buttons)}</div>
-      <div class="ruler" role="img" aria-label="Height comparison: the pole is ${esc(feet)} feet tall${marker ? `, next to ${esc(s.markerLabel)} at ${esc(marker)} feet` : ''}">
-        <div class="ruler-top">${esc(feet)} ft</div>
-        <div class="ruler-pole"></div>
-        <div class="ruler-ticks">${ticks}</div>
-        ${marker ? `<div class="ruler-marker" style="height:${Math.min(100, (marker / feet) * 100).toFixed(2)}%"><span>${esc(s.markerLabel)}, ${esc(marker)} ft</span></div>` : ''}
-      </div>
-    </div>`;
+        <div class="height-copy">${heading(s.heading, level)}${h.rich(s.text)}
+          ${s.specs?.length ? `<dl class="specs">${s.specs.map((x) => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.value)}</dd></div>`).join('')}</dl>` : ''}
+          ${h.buttons(s.buttons)}</div>
+        <div class="climb" data-feet="${esc(feet)}"><div class="ruler" role="img" aria-label="Height comparison: the pole is ${esc(feet)} feet tall${marker ? `, next to ${esc(s.markerLabel)} at ${esc(marker)} feet` : ''}">
+          <div class="ruler-top"><span class="climb-feet">${esc(feet)}</span> ft</div>
+          <div class="ruler-ticks">${ticks}</div>
+          ${marker ? `<div class="ruler-marker" style="height:${Math.min(100, (marker / feet) * 100).toFixed(2)}%"><span>${esc(s.markerLabel)}, ${esc(marker)} ft</span></div>` : ''}
+          <div class="ruler-pole"></div>
+          <div class="ruler-dancer"></div>
+        </div></div>
+      </div>`;
   },
 
   features: (s, { h, level }) => `
@@ -197,16 +222,17 @@ const sections = {
       </div>
     </div>`,
 
-  classList: (s, { h, content }) => `
-    <div class="wrap">
-      <nav class="jump" aria-label="Class types">${content.classGroups.map((g) => `<a href="#${esc(g.id)}">${esc(g.name)}</a>`).join('')}</nav>
-      ${content.classGroups.map((g, i) => `
+  // Class types that share a tab name share a tab.
+  classList: (s, { h, content, ctx }) => {
+    const tabs = [];
+    content.classGroups.forEach((g, i) => addToTab(tabs, g.tab?.trim() || g.name, g.id, `
       <section class="class-group${g.image ? '' : ' no-photo'}" id="${esc(g.id)}" data-edit="class:${i}">
         <div class="class-side"><h2>${esc(g.name)}</h2>${h.rich(g.intro)}
           ${g.image ? `<div class="class-photo slant">${h.img(g.image, g.imageAlt, { sizes: '(min-width: 860px) 33vw, 100vw' })}</div>` : ''}</div>
         <div class="class-items">${(g.classes ?? []).map((c) => `<article><h3>${esc(c.name)}</h3>${c.level ? `<p class="level">${esc(c.level)}</p>` : ''}${h.rich(c.text)}</article>`).join('')}</div>
-      </section>`).join('')}
-    </div>`,
+      </section>`));
+    return tabset(tabs.map((t) => ({ ...t, html: `<div class="wrap">${t.html}</div>` })), ctx);
+  },
 
   instructorList: (s, { h, content }) => {
     const people = content.instructors.map((p, i) => ({ ...p, i })).filter((p) => !p.hidden);
@@ -226,6 +252,7 @@ const sections = {
   },
 };
 
+export const tones = ['blush', 'peach', 'red', 'black'];
 export const sectionTypes = Object.keys(sections);
 
 /** Today's date in Oklahoma City as YYYY-MM-DD. */
@@ -242,26 +269,34 @@ export function renderBody(content, page, ctx = {}) {
     `<a href="${esc(h.url(l.href))}"${external(l.href)}${l.href === here ? ' aria-current="page"' : ''}>${esc(l.label)}</a>`;
   const visible = (page.sections ?? []).map((s, i) => ({ s, i })).filter(({ s }) => !s.hidden && sections[s.type]);
   const ids = new Set();
-  const main = visible
-    .map(({ s, i }, n) => {
-      let id = slugify(s.heading);
-      if (!id || ids.has(id)) id = `section-${i + 1}`;
-      ids.add(id);
-      const level = n === 0 ? 1 : 2;
-      return `<section id="${id}" class="section s-${s.type}${s.tone === 'blush' ? ' tone-blush' : ''}" data-edit="section:${i}">${sections[s.type](s, { h, level, content, ctx })}</section>`;
-    })
-    .join('\n');
+  // Neighboring sections that have a tab name become one set of tabs.
+  let main = '';
+  let tabs = [];
+  const closeTabs = () => { main += tabset(tabs, ctx); tabs = []; };
+  visible.forEach(({ s, i }, n) => {
+    let id = slugify(s.heading);
+    if (!id || ids.has(id)) id = `section-${i + 1}`;
+    ids.add(id);
+    const level = n === 0 ? 1 : 2;
+    const html = `<section id="${id}" class="section s-${s.type}${tones.includes(s.tone) ? ` toned tone-${s.tone}` : ''}" data-edit="section:${i}">${sections[s.type](s, { h, level, content, ctx })}</section>\n`;
+    if (s.tab?.trim()) return addToTab(tabs, s.tab.trim(), id, html);
+    closeTabs();
+    main += html;
+  });
+  closeTabs();
   return `
 <a class="skip" href="#main">Skip to content</a>
-${showBar ? `<div class="bar" data-until="${esc(a.until)}" data-edit="settings:announcement"><p>${h.inline(a.text)}${a.label ? ` <a href="${esc(h.url(a.href))}"${external(a.href)}>${esc(a.label)}</a>` : ''}</p></div>` : ''}
 <header class="top" data-edit="settings:menu">
-  <div class="wrap top-row">
-    <a class="logo" href="${esc(h.url('/'))}"><img src="${esc(h.asset(site.logo))}" alt="${esc(site.name)}, home" width="640" height="362"></a>
-    <nav class="menu" aria-label="Main">${site.menu.map(link).join('')}</nav>
-    <a class="button top-button" href="${esc(h.url(site.menuButton.href))}"${external(site.menuButton.href)}>${esc(site.menuButton.label)}</a>
-    <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile">${[...site.menu, ...site.footerLinks].map(link).join('')}</nav></details>
-  </div>
+  <a class="logo" href="${esc(h.url('/'))}"><img src="${esc(h.asset(site.logo))}" alt="${esc(site.name)}, home" width="640" height="362"></a>
+  <nav class="menu" aria-label="Main">${site.menu.map(link).join('')}</nav>
+  <a class="button top-button" href="${esc(h.url(site.menuButton.href))}"${external(site.menuButton.href)}>${esc(site.menuButton.label)}</a>
+  <p class="top-social">${site.social.map(link).join('')}</p>
 </header>
+<div class="dock" data-edit="settings:menu">
+  <a class="button" href="${esc(h.url(site.menuButton.href))}"${external(site.menuButton.href)}>${esc(site.menuButton.label)}</a>
+  <details class="mobile-menu"><summary><span>Menu</span></summary><nav aria-label="Mobile"><div class="big-links">${site.menu.map(link).join('')}</div>${site.footerLinks.map(link).join('')}</nav></details>
+</div>
+${showBar ? `<div class="bar" data-until="${esc(a.until)}" data-edit="settings:announcement"><p>${h.inline(a.text)}${a.label ? ` <a href="${esc(h.url(a.href))}"${external(a.href)}>${esc(a.label)}</a>` : ''}</p></div>` : ''}
 <main id="main">${main}</main>
 <footer class="foot" data-edit="settings:contact">
   <div class="wrap foot-grid">
@@ -303,7 +338,7 @@ ${ctx.noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="stylesheet" href="${esc(h.url('/site.css'))}">
 ${page.slug ? '' : `<script type="application/ld+json">${JSON.stringify(business).replace(/</g, '\\u003c')}</script>`}
 </head>
-<body>${renderBody(content, page, ctx)}
+<body${ctx.preview ? ' class="preview"' : ''}>${renderBody(content, page, ctx)}
 ${ctx.preview ? '' : `<script src="${esc(h.url('/site.js'))}" defer></script>`}
 </body>
 </html>

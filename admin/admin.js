@@ -415,6 +415,7 @@ function pageForm(page, index) {
       const title = () => `${s.heading || kind.name}${s.hidden ? ' (hidden)' : ''}`;
       return expander(s, title, [
         h('p', { class: 'hint' }, kind.note ?? kind.name), kind.fields.map((f) => field(s, f)),
+        field(s, { key: 'tab', label: 'Tab name (optional). Neighboring sections with tab names become tabs', type: 'text' }),
         field(s, { key: 'hidden', label: 'Hide this section', type: 'toggle' }),
         itemTools(page.sections, i, 'section', 'Removed the section.')], { class: 'item section-item', id: `section-${i}`, onfocusin: () => focusSection(i) });
     }),

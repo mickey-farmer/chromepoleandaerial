@@ -90,7 +90,7 @@
       "hidden": false,
       "sections": [
         {
-          "type": "hero",
+          "type": "poster",
           "hidden": false,
           "heading": "Come where you’re celebrated, not tolerated.",
           "text": "Pole and aerial classes in Oklahoma City, for every age, size, shape, color and gender identity.",
@@ -106,9 +106,8 @@
               "style": "secondary"
             }
           ],
-          "image": "/images/jeanette-silks.webp",
-          "imageAlt": "CHROME owner Jeanette reaching toward the camera from purple aerial silks",
-          "imageFocus": "50% 30%"
+          "image": "/images/cut-silks.webp",
+          "imageAlt": "CHROME owner Jeanette reaching toward the camera from purple aerial silks"
         },
         {
           "type": "callout",
@@ -122,7 +121,7 @@
               "style": "primary"
             }
           ],
-          "tone": "blush"
+          "tone": "red"
         },
         {
           "type": "cards",
@@ -132,7 +131,7 @@
           "cards": [
             {
               "title": "Pole",
-              "text": "Leveled classes from 101 to 501, plus choreography, low flow and heels.",
+              "text": "Leveled classes from 101 to 501, plus choreography, Low Flow and heels.",
               "image": "/images/heels-stage.webp",
               "imageAlt": "Dancer in heels suspended upside down on a pole",
               "href": "/classes#pole-levels"
@@ -168,7 +167,8 @@
               "href": "/studio",
               "style": "secondary"
             }
-          ]
+          ],
+          "tone": "black"
         },
         {
           "type": "split",
@@ -191,7 +191,8 @@
           "type": "quote",
           "hidden": false,
           "text": "I’ve deeply enjoyed classes, more so than I think I’ve enjoyed anything for a long time.",
-          "name": "Beth S."
+          "name": "Beth S.",
+          "tone": "peach"
         }
       ]
     },
@@ -265,7 +266,7 @@
     {
       "slug": "classes",
       "title": "Our classes",
-      "description": "Pole levels, choreography, heels, hammock, lyra, silks, trapeze, flexibility and open gym at CHROME in Oklahoma City.",
+      "description": "Pole levels, choreography, heels, hammock, lyra, silks, trapeze, flexibility and Open Gym at CHROME in Oklahoma City.",
       "hidden": false,
       "sections": [
         {
@@ -374,7 +375,8 @@
               "value": "20 × 30 ft",
               "label": "Floating wood dance floor"
             }
-          ]
+          ],
+          "tone": "black"
         },
         {
           "type": "features",
@@ -438,7 +440,8 @@
               "imageAlt": "Cleat hitch diagram, step 4",
               "text": ""
             }
-          ]
+          ],
+          "tab": "How we tie off"
         },
         {
           "type": "steps",
@@ -471,7 +474,8 @@
               "imageAlt": "",
               "text": "Pull the fabric down to tighten the knot around the “ears” of the rescue 8. The tails stay on the outside of the knot, which keeps them separate."
             }
-          ]
+          ],
+          "tab": "How we tie silks"
         },
         {
           "type": "callout",
@@ -568,7 +572,7 @@
           "type": "prices",
           "hidden": false,
           "heading": "Prices",
-          "text": "Instructor-led classes and open gym cost the prices below unless the schedule lists a different one.",
+          "text": "Instructor-led classes and Open Gym cost the prices below unless the schedule lists a different one.",
           "groups": [
             {
               "name": "Drop in",
@@ -579,7 +583,7 @@
                   "price": "$25"
                 },
                 {
-                  "name": "Open gym",
+                  "name": "Open Gym",
                   "price": "$15"
                 },
                 {
@@ -628,18 +632,20 @@
                 }
               ]
             }
-          ]
+          ],
+          "tab": "Prices"
         },
         {
           "type": "text",
           "hidden": false,
           "heading": "What members get",
-          "text": "- Free open gym classes\n- 15% off merchandise and workshops\n- $20 off private lessons\n- Premium seating at studio showcases\n- One bottle of Monkey Hands of your choosing after 6 consecutive months"
+          "text": "- Free Open Gym classes\n- 15% off merchandise and workshops\n- $20 off private lessons\n- Premium seating at studio showcases\n- One bottle of Monkey Hands of your choosing after 6 consecutive months",
+          "tab": "Prices"
         },
         {
           "type": "faqs",
           "hidden": false,
-          "heading": "Before your first class",
+          "heading": "Your first class",
           "items": [
             {
               "q": "It’s my first time. Which class should I take?",
@@ -666,10 +672,11 @@
               "a": "Yes. Our poles are studio-grade Lupit poles mounted to the ceiling, and our aerial equipment is professionally rated. If you’d like to talk through specifics, email [info@chromepoleandaerial.com](mailto:info@chromepoleandaerial.com)."
             },
             {
-              "q": "Is open gym taught?",
+              "q": "Is Open Gym taught?",
               "a": "No. An instructor is there to help and spot, but you’ll warm up and practice on your own."
             }
-          ]
+          ],
+          "tab": "Your first class"
         },
         {
           "type": "faqs",
@@ -706,9 +713,10 @@
             },
             {
               "q": "What if I’ve had a medical event?",
-              "a": "To ensure the safety of our community, any student who experiences a significant medical event or emergency on studio premises is required to provide a **formal physician's clearance** before returning to classes, including instructor-led classes, open gyms, workshops or any other events. This documentation must explicitly state that the student is cleared for the specific activities you are returning to. We reserve the right to pause memberships and refuse entry until this documentation is received."
+              "a": "To ensure the safety of our community, any student who experiences a significant medical event or emergency on studio premises is required to provide a **formal physician's clearance** before returning to classes, including instructor-led classes, Open Gyms, workshops or any other events. This documentation must explicitly state that the student is cleared for the specific activities you are returning to. We reserve the right to pause memberships and refuse entry until this documentation is received."
             }
-          ]
+          ],
+          "tab": "Studio policies"
         }
       ]
     },
@@ -777,21 +785,24 @@
                 }
               ]
             }
-          ]
+          ],
+          "tab": "Parties"
         },
         {
           "type": "appointments",
           "hidden": false,
           "heading": "Request a party",
           "text": "Choose the day and time you’d like. We’ll email you when your request is accepted. If we can’t do that time, we’ll be in touch about others.",
-          "boardId": "197872"
+          "boardId": "197872",
+          "tab": "Parties"
         },
         {
           "type": "appointments",
           "hidden": false,
           "heading": "Private lessons",
           "text": "Work one-on-one in pole or any aerial apparatus. Pick a time that works for you.",
-          "boardId": ""
+          "boardId": "",
+          "tab": "Private lessons"
         }
       ]
     },
@@ -863,7 +874,8 @@
   "classGroups": [
     {
       "id": "pole-levels",
-      "name": "Pole levels",
+      "name": "Pole Levels",
+      "tab": "Pole",
       "intro": "Some classes combine two levels, such as Pole 101/201. Your instructor will give you moves that fit your level.",
       "image": "/images/pole-stage.webp",
       "imageAlt": "Dancer in an arched pose at the base of a pole under stage light",
@@ -897,7 +909,8 @@
     },
     {
       "id": "pole-choreography",
-      "name": "Pole choreography",
+      "name": "Pole Choreography",
+      "tab": "Pole",
       "intro": "",
       "image": "/images/heels-stage.webp",
       "imageAlt": "Dancer in heels suspended upside down on a pole",
@@ -928,7 +941,7 @@
           "text": "Sometimes sassy, sometimes sensual, always fun. The all-levels class covers heels basics, and pole heels are encouraged but optional. The intermediate class requires pole heels. Bring knee pads to both, and leave street heels and exposed metal at home."
         },
         {
-          "name": "Jeanette’s Tuesday class",
+          "name": "Jeanette’s Tuesday Class",
           "level": "Varies",
           "text": "A new theme each week from CHROME’s owner. Check the class title on the schedule for the style and level."
         }
@@ -937,6 +950,7 @@
     {
       "id": "aerial",
       "name": "Aerial",
+      "tab": "Aerial",
       "intro": "",
       "image": "/images/silks-pose.webp",
       "imageAlt": "Aerialist in a teal leotard wrapped in purple silks",
@@ -947,17 +961,17 @@
           "text": "Hammock 101 teaches three or four moves a week and is a great first aerial class. Hammock Combos links moves into a flow."
         },
         {
-          "name": "Lyra (aerial hoop)",
+          "name": "Lyra (Aerial Hoop)",
           "level": "Beginner to advanced",
           "text": "Start with Lyra 101 or Beginner Lyra, then move up to Lyra 201+. Lyra Combos turns a few tricks into a performance-style routine at any level, though we suggest trying Lyra 101 first."
         },
         {
-          "name": "Split silks",
+          "name": "Split Silks",
           "level": "Beginner to intermediate",
           "text": "Split Silks 101 covers climbs, foot locks and basic inverts. Move on to Split Silks 201/301 when you’re ready. Combos classes focus on linking moves: take the regular class after 101 and the intermediate class after 201. Open Level welcomes everyone, including first-timers."
         },
         {
-          "name": "Static trapeze",
+          "name": "Static Trapeze",
           "level": "Beginner and up",
           "text": "Trapeze 101 teaches four or five beginner moves a week, and first-timers are welcome. Trapeze Combos links moves into short sequences. Take a few 101 classes first."
         }
@@ -965,7 +979,8 @@
     },
     {
       "id": "flexibility",
-      "name": "Flexibility and conditioning",
+      "name": "Flexibility and Conditioning",
+      "tab": "Flexibility",
       "intro": "",
       "image": "/images/silks-split.webp",
       "imageAlt": "Aerialist in a full split between purple silks",
@@ -989,7 +1004,8 @@
     },
     {
       "id": "open-gym",
-      "name": "Open gym",
+      "name": "Open Gym",
+      "tab": "Open Gym",
       "intro": "",
       "image": "",
       "imageAlt": "",
@@ -998,11 +1014,6 @@
           "name": "Open Gym",
           "level": "Some experience suggested",
           "text": "Practice what you’ve been working on, at your own pace. An instructor is there to help and spot, but doesn’t teach, so please don’t make this your first class."
-        },
-        {
-          "name": "Aerial Open Gym",
-          "level": "Some experience suggested",
-          "text": "The same idea, for aerial only."
         }
       ]
     }
@@ -1016,7 +1027,7 @@
         "Pole",
         "Aerial"
       ],
-      "classes": "Pole 101/201, Pole 301/401, Pole 401/501, Tuesday theme class, Open Level Split Silks, Aerial Open Gym",
+      "classes": "Pole 101/201, Pole 301/401, Pole 401/501, Tuesday Class, Open Level Split Silks, Open Gym",
       "photo": "/images/instructor-jeanette.webp",
       "photoAlt": "Jeanette mid-dance on one leg, arm raised, against a white backdrop",
       "photoFocus": "50% 20%",
@@ -1064,7 +1075,7 @@
       "groups": [
         "Pole"
       ],
-      "classes": "Intermediate Pole Choreography, Heels",
+      "classes": "Intermediate Pole Choreography, Heels Choreography",
       "photo": "/images/instructor-scarlett.webp",
       "photoAlt": "Scarlett holding a pose on the pole on stage under blue light",
       "photoFocus": "55% 40%",
@@ -1079,7 +1090,7 @@
       "groups": [
         "Pole"
       ],
-      "classes": "Heels",
+      "classes": "Heels Choreography",
       "photo": "/images/instructor-ashe.webp",
       "photoAlt": "Ashe in a handstand against the pole",
       "photoFocus": "50% 60%",
@@ -1184,7 +1195,7 @@
       "groups": [
         "Flexibility"
       ],
-      "classes": "Active Flexibility, Handstands",
+      "classes": "Active Flexibility, All Levels Handstands",
       "photo": "",
       "photoAlt": "",
       "photoFocus": "50% 30%",
