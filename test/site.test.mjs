@@ -56,3 +56,16 @@ test('hidden people and an expired announcement stay off the site', () => {
   assert.ok(!html.includes(`id="${c.instructors[0].id}"`));
   assert.ok(!html.includes('OLD NEWS'));
 });
+
+test('the editor never mixes new files with old saved copies', async () => {
+  const out = await mkdtemp(join(tmpdir(), 'chrome-site-'));
+  await build({ out });
+  const page = await readFile(join(out, 'admin/index.html'), 'utf8');
+  const stamp = page.match(/data-version="(\w+)"/)[1];
+  assert.ok(page.includes(`admin.js?v=${stamp}`) && page.includes(`admin.css?v=${stamp}`));
+  for (const f of ['admin.js', 'render.js', 'themes.js', 'validate.js']) {
+    const imports = (await readFile(join(out, 'admin', f), 'utf8')).match(/^import .*$/gm) ?? [];
+    assert.ok(imports.length, f);
+    for (const line of imports) assert.ok(line.includes(`?v=${stamp}'`), `${f}: ${line}`);
+  }
+});

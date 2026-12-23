@@ -130,8 +130,8 @@ let previewTimer;
 function changed() {
   ui.publish.disabled = !dirty() || publishing;
   ui.state.textContent = publishing ? '' : dirty() ? 'Not published yet' : 'Everything is published';
-  clearTimeout(previewTimer);
-  previewTimer = setTimeout(drawPreview, 150);
+  // Keeps up while you type or drag through colors, instead of waiting for a pause.
+  previewTimer ??= setTimeout(() => { previewTimer = undefined; drawPreview(); }, 50);
 }
 
 /** For adding, removing and moving things: redraws the form and offers undo on removal. */
@@ -584,6 +584,14 @@ function draw() {
 
 /* ---------- Preview ---------- */
 
+// The build stamps this on the page so the preview never uses an old saved copy of the styles.
+const version = document.documentElement.dataset.version;
+
+const announcementOff = () => {
+  const a = content.site.announcement ?? {};
+  return view.kind === 'settings' && settings[view.index].id === 'announcement' && (!a.show || !a.text || (a.until && a.until < studioDate()));
+};
+
 function previewPage() {
   const withSection = (type) => content.pages.find((p) => p.sections.some((s) => s.type === type));
   if (view.kind === 'page') return content.pages[view.index];
@@ -599,14 +607,26 @@ const editTarget = () => {
   return `${view.kind}:${view.index}`;
 };
 
+/** Swaps in only the parts that changed, so photos don't flicker while you edit. */
+function patch(old, next) {
+  const now = [...old.childNodes];
+  const then = [...next.childNodes];
+  if (now.length !== then.length) return old.replaceChildren(...then);
+  now.forEach((node, i) => {
+    if (node.isEqualNode(then[i])) return;
+    if (node.id === 'main' && then[i].id === 'main') patch(node, then[i]);
+    else node.replaceWith(then[i]);
+  });
+}
+
 let shownTarget = '';
 function drawPreview() {
   const doc = ui.frame.contentDocument;
   const page = previewPage();
   const onThemes = view.kind === 'settings' && settings[view.index].id === 'theme';
   const theme = (onThemes && findTheme(themeSettings(), view.theme ?? themeSettings().everyday)) || themeOn(themeSettings(), studioDate());
-  ui.showing.textContent = onThemes ? `Showing ${themeChoices().find((t) => t.id === theme.id)?.name ?? 'Chrome'}` : 'Click anything to edit it';
-  const next = new DOMParser().parseFromString(renderPage(content, page, { base, preview: true, asset: assetUrl, theme: theme.id }), 'text/html');
+  ui.showing.textContent = onThemes ? `Showing ${themeChoices().find((t) => t.id === theme.id)?.name ?? 'Chrome'}` : announcementOff() ? 'The announcement is off or past its last day' : 'Click anything to edit it';
+  const next = new DOMParser().parseFromString(renderPage(content, page, { base, version, preview: true, asset: assetUrl, theme: theme.id }), 'text/html');
   if (!doc.getElementById('main')) {
     doc.open(); doc.write(`<!doctype html>${next.documentElement.outerHTML}`); doc.close();
     doc.head.append(Object.assign(doc.createElement('style'), { textContent: '[data-edit]{cursor:pointer}[data-edit]:hover{outline:2px dashed #b61919;outline-offset:-2px}.editing{outline:3px solid #b61919!important;outline-offset:-3px}html{scroll-behavior:auto!important}' }));
@@ -615,7 +635,8 @@ function drawPreview() {
     const y = doc.documentElement.scrollTop;
     doc.documentElement.dataset.theme = theme.id;
     doc.getElementById('theme').textContent = next.getElementById('theme').textContent;
-    doc.body.replaceChildren(...next.body.childNodes);
+    doc.querySelector('.editing')?.classList.remove('editing');
+    patch(doc.body, next.body);
     doc.documentElement.scrollTop = y;
   }
   const target = editTarget();

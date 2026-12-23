@@ -196,8 +196,10 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 .toned:first-child, .toned + .toned, .s-poster + .toned { margin-top: 0; }
 .toned:has(+ .toned), .toned:last-child { margin-bottom: 0; }
 .tone-blush { --fill: var(--blush); }
-.s-callout.tone-blush { --fill: var(--callout); }
+.s-callout.tone-blush, .bar.tone-blush { --fill: var(--callout); }
 .tone-peach { --fill: var(--quote); --soft: var(--ink); --line: color-mix(in srgb, var(--ink) 20%, transparent); }
+.bar.tone-peach { --fill: var(--tint); color: var(--night); }
+.bar.tone-peach a:hover { color: inherit; text-decoration-thickness: 2px; }
 .tone-red, .tone-black { --line: color-mix(in srgb, currentColor 25%, transparent); }
 .tone-red { --soft: var(--blush); color: var(--paper); }
 .tone-black { --soft: color-mix(in srgb, var(--light) 84%, var(--night)); color: var(--light); }
