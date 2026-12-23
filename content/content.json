@@ -255,17 +255,17 @@
           "items": [
             {
               "title": "Pick a class",
-              "text": "Start with any class that ends in 101.",
+              "text": "Not sure where to start? Go with any class that ends in 101.",
               "href": "/classes"
             },
             {
               "title": "Know what to wear",
-              "text": "Shorts for pole, leggings for aerial, no jewelry.",
+              "text": "Shorts and tank for pole, leggings and shirt for aerial, no jewelry.",
               "href": "/faqs#your-first-class"
             },
             {
               "title": "Find the studio",
-              "text": "Inside Sailor & The Dock, with free parking.",
+              "text": "Inside Sailor & The Dock, with free parking. ",
               "href": "/location"
             }
           ]
