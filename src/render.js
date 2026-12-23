@@ -22,6 +22,7 @@ export const pagePath = (slug) => (slug ? `/${slug}` : '/');
  * ctx.base      path prefix, e.g. "/chromepoleandaerial" on github.io, "" on the real domain
  * ctx.preview   true inside the editor: embeds become placeholders
  * ctx.asset     optional (path) => url, lets the editor show photos that aren't live yet
+ * ctx.version   optional, added to the stylesheet and script addresses so browsers never pair new pages with old ones
  * ctx.hasSmall  optional (path) => bool, true when a "-800" version exists
  */
 function helpers(ctx) {
@@ -314,6 +315,7 @@ export function renderPage(content, page, ctx = {}) {
   const origin = ctx.origin ?? 'https://chromepoleandaerial.com';
   const canonical = origin + (page.slug ? `/${page.slug}/` : '/');
   const title = !page.slug || page.title.includes('CHROME') ? page.title : `${page.title} | ${site.name}`;
+  const ver = ctx.version ? `?v=${esc(ctx.version)}` : '';
   const share = origin + (site.shareImage || '');
   const business = {
     '@context': 'https://schema.org', '@type': 'SportsActivityLocation', name: site.name, url: origin, image: share,
@@ -335,11 +337,11 @@ ${ctx.noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${esc(h.url('/favicon.svg'))}" type="image/svg+xml">
 <link rel="preload" href="${esc(h.url('/fonts/archivo.woff2'))}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${esc(h.url('/site.css'))}">
+<link rel="stylesheet" href="${esc(h.url('/site.css'))}${ver}">
 ${page.slug ? '' : `<script type="application/ld+json">${JSON.stringify(business).replace(/</g, '\\u003c')}</script>`}
 </head>
 <body${ctx.preview ? ' class="preview"' : ''}>${renderBody(content, page, ctx)}
-${ctx.preview ? '' : `<script src="${esc(h.url('/site.js'))}" defer></script>`}
+${ctx.preview ? '' : `<script src="${esc(h.url('/site.js'))}${ver}" defer></script>`}
 </body>
 </html>
 `;

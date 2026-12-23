@@ -20,11 +20,13 @@ for (const base of ['', '/chromepoleandaerial']) {
       const links = [...html.matchAll(/(?:href|src)="(\/[^"]*)"/g), ...html.matchAll(/url=(\/[^"]*)"/g)].map((m) => m[1]);
       for (const link of links) {
         assert.ok(link.startsWith(`${base}/`), `${file}: ${link}`);
-        const [path, hash] = link.slice(base.length).split('#');
+        const [address, hash] = link.slice(base.length).split('#');
+        const path = address.replace(/\?v=[0-9a-f]{10}$/, '');
         const target = join(out, path.endsWith('/') ? `${path}index.html` : path);
         assert.ok(existsSync(target), `${file} links to missing ${link}`);
         if (hash && !link.includes('/instructors/')) assert.ok((await readFile(target, 'utf8')).includes(`id="${hash}"`), `${file}: no #${hash}`);
       }
+      if (!/http-equiv="refresh"/.test(html)) assert.match(html, /site\.css\?v=[0-9a-f]{10}"/, `${file}: stylesheet has no version`);
       assert.ok((html.match(/<h1/g) ?? []).length <= 1, `${file} has more than one h1`);
     }
     assert.equal(JSON.parse(await readFile(join(out, 'version.json'), 'utf8')).sha, 'abc');
