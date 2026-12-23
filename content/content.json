@@ -27,7 +27,10 @@
       "text": "Gift card sale: 20% off with code **HOLIDAY26** through 12/31",
       "label": "Shop gift cards",
       "href": "https://momence.com/gcc/235677",
-      "until": "2026-12-31"
+      "until": "2026-12-31",
+      "tone": "custom",
+      "color": "#f7cec5",
+      "size": "large"
     },
     "menu": [
       {
