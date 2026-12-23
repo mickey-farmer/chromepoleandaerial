@@ -31,15 +31,15 @@ export async function build({ out = join(root, 'dist'), base = '', sha = 'local'
   await mkdir(out, { recursive: true });
   await cp(join(root, 'static'), out, { recursive: true });
   await cp(join(root, 'admin'), join(out, 'admin'), { recursive: true });
-  for (const f of ['site.css', 'site.js']) await cp(join(root, 'src', f), join(out, f));
-  for (const f of ['render.js', 'validate.js']) await cp(join(root, 'src', f), join(out, 'admin', f));
+  for (const f of ['site.css', 'site.js', 'curriculum.js']) await cp(join(root, 'src', f), join(out, f));
+  for (const f of ['render.js', 'curriculum.js', 'validate.js']) await cp(join(root, 'src', f), join(out, 'admin', f));
 
   const write = async (path, text) => {
     await mkdir(dirname(join(out, path)), { recursive: true });
     await writeFile(join(out, path), text);
   };
   const design = createHash('sha256');
-  for (const f of ['site.css', 'site.js']) design.update(await readFile(join(root, 'src', f)));
+  for (const f of ['site.css', 'site.js', 'curriculum.js']) design.update(await readFile(join(root, 'src', f)));
   const ctx = {
     version: design.digest('hex').slice(0, 10),
     base, origin: ORIGIN, noindex: Boolean(base),

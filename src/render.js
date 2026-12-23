@@ -3,6 +3,8 @@
 // file, so what the owner sees while editing is exactly what gets published.
 
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+import { curriculumHtml, studioDate } from './curriculum.js';
+
 export const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => escapes[c]);
 
 /** Only link types a visitor should ever follow. Anything else becomes "#". */
@@ -200,6 +202,16 @@ const sections = {
     </div>`;
   },
 
+  week: (s, { h, level, content, ctx }) => {
+    const calendar = content.site.curriculum ?? {};
+    const now = curriculumHtml(calendar, studioDate(), { open: ctx.preview });
+    return `
+    <div class="wrap">${heading(s.heading, level)}${h.rich(s.text)}
+      <div class="week" data-edit="settings:curriculum" data-calendar="${esc(JSON.stringify(calendar))}">${now || (ctx.preview ? embedNote('The calendar has no dates for this week, so this section is hidden on the website.') : '')}</div>
+      ${ctx.preview ? '' : '<noscript><style>.week { display: none !important; }</style></noscript>'}
+    </div>`;
+  },
+
   prices: (s, { h, level }) => `
     <div class="wrap">${heading(s.heading, level)}${h.rich(s.text)}
       <div class="prices">${(s.groups ?? []).map((g) => `
@@ -271,10 +283,6 @@ const sections = {
 export const tones = ['blush', 'peach', 'red', 'black'];
 export const sectionTypes = Object.keys(sections);
 
-/** Today's date in Oklahoma City as YYYY-MM-DD. */
-export const studioDate = (now = new Date()) =>
-  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
-
 export function renderBody(content, page, ctx = {}) {
   const h = helpers(ctx);
   const { site } = content;
@@ -294,7 +302,7 @@ export function renderBody(content, page, ctx = {}) {
     if (!id || ids.has(id)) id = `section-${i + 1}`;
     ids.add(id);
     const level = n === 0 ? 1 : 2;
-    const html = `<section id="${id}" class="section s-${s.type}${tones.includes(s.tone) ? ` toned tone-${s.tone}` : ''}" data-edit="section:${i}">${sections[s.type](s, { h, level, content, ctx })}</section>\n`;
+    const html = `<section id="${id}" class="section s-${s.type}${tones.includes(s.tone) ? ` toned tone-${s.tone}` : ''}"${s.type === 'week' && !ctx.preview && !curriculumHtml(content.site.curriculum) ? ' hidden' : ''} data-edit="section:${i}">${sections[s.type](s, { h, level, content, ctx })}</section>\n`;
     if (s.tab?.trim()) return addToTab(tabs, s.tab.trim(), id, html);
     closeTabs();
     main += html;
@@ -356,7 +364,7 @@ ${ctx.noindex ? '<meta name="robots" content="noindex">' : ''}
 ${page.slug ? '' : `<script type="application/ld+json">${JSON.stringify(business).replace(/</g, '\\u003c')}</script>`}
 </head>
 <body${ctx.preview ? ' class="preview"' : ''}>${renderBody(content, page, ctx)}
-${ctx.preview ? '' : `<script src="${esc(h.url('/site.js'))}${ver}" defer></script>`}
+${ctx.preview ? '' : `<script src="${esc(h.url('/site.js'))}${ver}" defer></script>${page.sections.some((s) => s.type === 'week' && !s.hidden) ? `<script type="module" src="${esc(h.url('/curriculum.js'))}${ver}"></script>` : ''}`}
 </body>
 </html>
 `;

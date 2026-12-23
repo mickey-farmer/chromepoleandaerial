@@ -80,7 +80,73 @@
         "label": "Privacy policy",
         "href": "/privacy-policy"
       }
-    ]
+    ],
+    "curriculum": {
+      "through": "2027-02-28",
+      "quarters": [
+        {
+          "name": "Winter 2026–27",
+          "start": "2026-11-02",
+          "weeks": 12
+        },
+        {
+          "name": "Spring 2027",
+          "start": "2027-02-15",
+          "weeks": 12
+        }
+      ],
+      "daysOff": [
+        {
+          "reason": "Thanksgiving week",
+          "kind": "No curriculum",
+          "from": "2026-11-23",
+          "to": "2026-11-29"
+        },
+        {
+          "reason": "Thanksgiving and Native American Heritage Day",
+          "kind": "Closed",
+          "from": "2026-11-26",
+          "to": "2026-11-27"
+        },
+        {
+          "reason": "Christmas week",
+          "kind": "No curriculum",
+          "from": "2026-12-21",
+          "to": "2026-12-27"
+        },
+        {
+          "reason": "Christmas",
+          "kind": "Closed",
+          "from": "2026-12-24",
+          "to": "2026-12-27"
+        },
+        {
+          "reason": "New Year’s Day",
+          "kind": "Closed",
+          "from": "2027-01-01",
+          "to": ""
+        },
+        {
+          "reason": "MLK Day",
+          "kind": "Closed",
+          "from": "2027-01-18",
+          "to": ""
+        },
+        {
+          "reason": "Drop-in days",
+          "kind": "Drop-in",
+          "from": "2027-02-09",
+          "to": "2027-02-11"
+        },
+        {
+          "reason": "Drop-in weekend",
+          "kind": "Drop-in",
+          "from": "2027-02-13",
+          "to": "2027-02-14"
+        }
+      ],
+      "fixes": []
+    }
   },
   "pages": [
     {
@@ -305,6 +371,13 @@
               "style": "primary"
             }
           ]
+        },
+        {
+          "type": "week",
+          "hidden": false,
+          "heading": "What week are we on?",
+          "text": "",
+          "tone": "blush"
         },
         {
           "type": "classList",
@@ -557,6 +630,13 @@
           ]
         },
         {
+          "type": "week",
+          "hidden": false,
+          "heading": "What week are we on?",
+          "text": "",
+          "tone": "blush"
+        },
+        {
           "type": "schedule",
           "hidden": false,
           "heading": "",
@@ -695,7 +775,7 @@
             },
             {
               "q": "When is Week 1?",
-              "a": "Check out our social media pages for the current curriculum week. You can find us **@chromeokc** on Instagram and Facebook. We post the new week every Monday!\n\nWhile the curriculum is progressive, you DO NOT need to start at Week 1. We suggest jumping in whenever you can! If you’re ready to graduate early, we’ll help you with that. Each CHROME instructor is prepared to provide you with alternative moves so if you come to a week that’s further along in the curriculum, don’t worry! We’ll take it back a week or so to ensure your experience is just as awesome!"
+              "a": "See [what week we’re on](/classes/#what-week-are-we-on), including when the next Week 1 starts. We also post the new week every Monday on Instagram and Facebook, **@chromeokc**.\n\nWhile the curriculum is progressive, you DO NOT need to start at Week 1. We suggest jumping in whenever you can! If you’re ready to graduate early, we’ll help you with that. Each CHROME instructor is prepared to provide you with alternative moves so if you come to a week that’s further along in the curriculum, don’t worry! We’ll take it back a week or so to ensure your experience is just as awesome!"
             },
             {
               "q": "Is there anything else I should know?",

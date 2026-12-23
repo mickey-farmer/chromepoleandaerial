@@ -31,6 +31,7 @@ export const sectionKinds = {
   quote: { name: 'Student reviews', fields: [{ key: 'quotes', label: 'Reviews (two or more take turns)', type: 'list', item: 'review', title: 'name', blank: { text: 'What they said.', name: 'New review' }, fields: [{ key: 'text', label: 'Review (quotation marks are added for you)', type: 'plain' }, { key: 'name', label: 'Who said it', type: 'text' }] }, tone], blank: { quotes: [{ text: 'What they said.', name: '' }] } },
   prices: { name: 'Price list', fields: [heading, text, { key: 'groups', label: 'Price groups', type: 'list', item: 'price group', title: 'name', blank: { name: 'New group', note: '', rows: [] }, fields: [{ key: 'name', label: 'Name', type: 'text' }, { key: 'rows', label: 'Prices', type: 'list', item: 'price', title: 'name', blank: { name: 'New item', price: '$0' }, fields: [{ key: 'name', label: 'Item', type: 'text' }, { key: 'price', label: 'Price', type: 'text' }] }, { key: 'note', label: 'Small print', type: 'plain' }] }], blank: { heading: 'Prices', text: '', groups: [] } },
   faqs: { name: 'Questions and answers', fields: [heading, { key: 'items', label: 'Questions', type: 'list', item: 'question', title: 'q', blank: { q: 'New question?', a: '' }, fields: [{ key: 'q', label: 'Question', type: 'text' }, { key: 'a', label: 'Answer', type: 'rich' }] }], blank: { heading: 'Questions', items: [] } },
+  week: { name: 'Curriculum week', fields: [heading, text, tone], note: 'This updates itself every day. Change the dates under Settings, Curriculum calendar.', blank: { heading: 'What week are we on?', text: '' } },
   schedule: { name: 'Momence class schedule', fields: [heading, text], note: 'Classes, times and prices in the schedule come from Momence. Change them there.', blank: { heading: '', text: '' } },
   appointments: { name: 'Momence appointment calendar', fields: [heading, text, { key: 'boardId', label: 'Momence board number (blank shows every appointment type)', type: 'text' }], blank: { heading: 'Book an appointment', text: '', boardId: '' } },
   contact: { name: 'Address, email and phone', fields: [heading, text], note: 'The address, email, phone and social links come from Settings.', blank: { heading: 'Get in touch', text: '' } },
@@ -72,6 +73,18 @@ export const settings = [
     { key: 'text', label: 'Message', type: 'text' },
     { key: 'label', label: 'Link text', type: 'text' }, link,
     { key: 'until', label: 'Last day to show it (blank keeps it up)', type: 'date' }] },
+  { id: 'curriculum', name: 'Curriculum calendar', at: 'curriculum',
+    note: 'The website works out the week from these dates. Each weekday keeps its own count and skips days off, so if you close on a Monday, Mondays run a week behind from then on.',
+    fields: [
+      { key: 'through', label: 'Calendar is complete through (the week is hidden after this date)', type: 'date' },
+      { key: 'quarters', label: 'Quarters', type: 'list', item: 'quarter', title: 'name', blank: { name: 'New quarter', start: '', weeks: 12 }, fields: [
+        { key: 'name', label: 'Name (not shown on the page)', type: 'text' }, { key: 'start', label: 'First day of Week 1', type: 'date' }, { key: 'weeks', label: 'Weeks of curriculum', type: 'number' }] },
+      { key: 'daysOff', label: 'Days off', type: 'list', item: 'day off', title: 'reason', blank: { reason: 'New day off', kind: 'Closed', from: '', to: '' }, fields: [
+        { key: 'reason', label: 'Reason (not shown on the page)', type: 'text' },
+        { key: 'kind', label: 'What happens', type: 'choice', options: [['Closed', 'Closed'], ['No curriculum', 'Open, no curriculum classes'], ['Drop-in', 'Drop-in']] },
+        { key: 'from', label: 'First day', type: 'date' }, { key: 'to', label: 'Last day (blank for one day)', type: 'date' }] },
+      { key: 'fixes', label: 'Corrections, for when a day isn’t on the week shown', type: 'list', item: 'correction', title: 'date', blank: { date: '', week: 1 }, fields: [
+        { key: 'date', label: 'Date', type: 'date' }, { key: 'week', label: 'Week that day is on (that weekday keeps counting from here)', type: 'number' }] }] },
   { id: 'menu', name: 'Menu and footer links', fields: [
     { key: 'menu', label: 'Main menu', ...menuLink },
     { key: 'menuButton', label: 'Menu button', type: 'group', fields: [{ key: 'label', label: 'Text', type: 'text' }, link] },

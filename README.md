@@ -8,6 +8,7 @@ owner edits it at `/admin`, and each save becomes a commit on `main` that publis
 | `content/content.json` | Every word, link and photo choice on the site. `/admin` edits this file. |
 | `static/` | Photos, the font and the favicon. New uploads go in `static/images/uploads/`. |
 | `src/` | Page templates, styles and the content rules. |
+| `src/curriculum.js` | Works out the curriculum week from the dates in **Settings > Curriculum calendar**. |
 | `admin/` | The editor. |
 | `worker/` | The save service: checks Google sign-in, then commits to GitHub. |
 | `build.mjs` | Builds the site into `dist/`. Also holds redirects from old Squarespace addresses. |

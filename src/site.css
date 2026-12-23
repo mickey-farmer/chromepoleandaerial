@@ -249,6 +249,29 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 .step-photo img, .whole img { mix-blend-mode: multiply; } /* lets white photo backgrounds take on the page color */
 .steps li p { margin-top: 0.7rem; font-size: 1rem; line-height: 1.5; }
 
+.section.s-week { padding-block: clamp(2rem, 4vw, 3.5rem); }
+.s-week h2 { font-size: 1.05rem; line-height: 1.3; letter-spacing: 0; font-stretch: 100%; }
+.week { display: grid; gap: 1.25rem 3rem; margin-top: 0.4rem; }
+.week-name { font-size: clamp(2.25rem, calc(4.4 * var(--u)), 3.75rem); line-height: 1; font-weight: 700; font-stretch: 118%; letter-spacing: -0.035em; margin-bottom: 0.75rem; text-wrap: balance; }
+.week-days { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid var(--ink); border-radius: 4px; overflow: hidden; align-self: start; }
+.week-days li { display: grid; grid-template-rows: auto 1fr; justify-items: center; align-items: center; gap: 0.35rem; min-width: 0; min-height: 5.5rem; margin: 0; padding: 0.6rem 0.1rem; font-size: 0.8rem; line-height: 1.2; text-align: center; }
+.section .week-days li { margin: 0; }
+.week-days li + li { border-left: 1px solid var(--line); }
+.week-days b { font-size: 1.5rem; line-height: 1; }
+.week-days small { display: block; margin-bottom: 0.15rem; font-size: 0.7rem; font-weight: 500; }
+.week-days i { font-style: normal; font-size: 0.72rem; }
+.week-days .today { background: var(--ink); color: var(--paper); }
+.week-ahead summary { width: fit-content; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+.week-ahead ul { list-style: none; padding: 0; margin-top: 0.75rem; max-width: 46rem; }
+.week-ahead li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0 1rem; margin: 0; padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.week-ahead li span:last-child { grid-column: 2; color: var(--soft); }
+.week-ahead li span:last-child:empty { display: none; }
+@media (min-width: 860px) {
+  .week { grid-template-columns: 1fr 1.25fr; }
+  .week-ahead { grid-column: 1 / -1; }
+  .week-ahead li { grid-template-columns: 5rem 13rem 1fr; }
+  .week-ahead li span:last-child { grid-column: 3; }
+}
 .quote-track { display: flex; align-items: center; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .quote-track::-webkit-scrollbar { display: none; }
 .quote-track:focus-visible { outline-offset: -3px; }

@@ -2,6 +2,7 @@ import { config } from './config.js';
 import { renderPage, richHtml, slugify } from './render.js';
 import { findProblem } from './validate.js';
 import { classGroup, instructor, pageFields, sectionKinds, settings } from './schema.js';
+import { studioDate } from './curriculum.js';
 
 const local = ['localhost', '127.0.0.1'].includes(location.hostname);
 const api = local ? '/api' : config.api.replace(/\/$/, '');
@@ -383,7 +384,7 @@ function drawNav() {
     h('button', { type: 'button', class: 'add', onclick: () => { content.classGroups.push({ ...structuredClone(classGroup.blank), id: uniqueId('new-class-type', content.classGroups.map((g) => g.id)) }); go({ kind: 'class', index: content.classGroups.length - 1 }); } }, 'Add a class type'),
     h('h2', {}, 'Instructors'), ...content.instructors.map((p, i) => item(p.name, { kind: 'instructor', index: i }, p.hidden ? 'Hidden' : '')),
     h('button', { type: 'button', class: 'add', onclick: () => { content.instructors.push({ ...structuredClone(instructor.blank), id: uniqueId('new-instructor', content.instructors.map((p) => p.id)) }); go({ kind: 'instructor', index: content.instructors.length - 1 }); } }, 'Add an instructor'),
-    h('h2', {}, 'Settings'), ...settings.map((s, i) => item(s.name, { kind: 'settings', index: i })));
+    h('h2', {}, 'Settings'), ...settings.map((s, i) => item(s.name, { kind: 'settings', index: i }, s.id === 'curriculum' && needsDates() ? 'Add dates' : '')));
 }
 
 async function addPage() {
@@ -441,6 +442,9 @@ function collectionForm(list, index, spec, name) {
       h('button', { type: 'button', class: 'danger', onclick: () => restructure(() => { list.splice(index, 1); view = { kind: 'page', index: 0 }; }, `Removed ${item.name}.`) }, `Delete this ${name}`))];
 }
 
+/** True from six weeks before the curriculum calendar runs out. */
+const needsDates = () => (content.site.curriculum?.through || '') < studioDate(new Date(Date.now() + 42 * 86_400_000));
+
 function draw() {
   drawNav();
   const { kind, index } = view;
@@ -448,7 +452,7 @@ function draw() {
   if (kind === 'page') form = pageForm(content.pages[index], index);
   else if (kind === 'class') form = collectionForm(content.classGroups, index, classGroup, 'class type');
   else if (kind === 'instructor') form = collectionForm(content.instructors, index, instructor, 'instructor');
-  else { const s = settings[index]; form = [h('h1', {}, s.name), s.fields.map((f) => field(s.at ? content.site[s.at] : content.site, f))]; }
+  else { const s = settings[index]; form = [h('h1', {}, s.name), s.note && h('p', { class: 'hint' }, s.note), s.fields.map((f) => field(s.at ? (content.site[s.at] ??= {}) : content.site, f))]; }
   const top = ui.form.scrollTop;
   ui.form.replaceChildren(h('button', { type: 'button', class: 'back', onclick: () => ui.shell.classList.add('nav-open') }, '← All pages'), ...form.flat(9).filter(Boolean));
   ui.form.scrollTop = top;
@@ -465,6 +469,7 @@ function previewPage() {
   if (view.kind === 'page') return content.pages[view.index];
   if (view.kind === 'class') return withSection('classList') ?? content.pages[0];
   if (view.kind === 'instructor') return withSection('instructorList') ?? content.pages[0];
+  if (settings[view.index].id === 'curriculum') return withSection('week') ?? content.pages[0];
   return content.pages.find((p) => p.slug === '');
 }
 
