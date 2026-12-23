@@ -271,24 +271,6 @@
           ]
         },
         {
-          "type": "height",
-          "hidden": false,
-          "heading": "Room to go all the way up",
-          "text": "Our six Lupit poles stand 14.5 feet tall, over a floating dance floor that’s kinder to your joints.",
-          "poleFeet": 14.5,
-          "markerFeet": 5.5,
-          "markerLabel": "Most of us",
-          "specs": [],
-          "buttons": [
-            {
-              "label": "Tour the studio",
-              "href": "/studio",
-              "style": "secondary"
-            }
-          ],
-          "tone": "black"
-        },
-        {
           "type": "split",
           "hidden": false,
           "heading": "Come for the workout, stay for the friends",
