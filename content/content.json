@@ -182,10 +182,10 @@
               "style": "secondary"
             }
           ],
-          "image": "/images/chrome-community.webp",
-          "imageAlt": "A big group of CHROME students in costume, smiling together in the studio",
+          "image": "/images/private-party.webp",
+          "imageAlt": "Five friends laughing and cheering together at CHROME",
           "imageSide": "left",
-          "imageFocus": "50% 50%"
+          "imageFocus": "50% 35%"
         },
         {
           "type": "quote",
