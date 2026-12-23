@@ -1083,7 +1083,22 @@
       "photoAlt": "Mickey performing on a pole on stage under blue light",
       "photoFocus": "52% 40%",
       "bio": "Mickey grew up performing at the age of 6 and is no stranger to the stage. He started as a self-taught dancer performing in school talent shows and eventually moved into musical theatre while attending Booker T. Washington High School for the Performing and Visual Arts. Mickey started pole dancing in 2021 to learn a new talent that he could display for the talent portion of drag pageants. He has since left the drag world but has continued to learn, grow, and teach within the pole world.",
-      "credentials": "**Certifications**\n\n- Xpert Level 1 Pole\n- Xpert Level 2 Pole\n\n**Awards**\n\n- 3rd place - Championship Level 2, PSO Virgo Virtual 2024\n- 1st place - Championship Level 2, PSO Southwest - Dallas 2024\n- 1st place - Entertainment Level 1, PSO Taurus 2022",
+      "credentials": "**Certifications**\n\n- Xpert Level 1 Pole\n- Xpert Level 2 Pole\n- Xpert Beginner/Intermediate Static Trapeze\n\n**Awards**\n\n- 3rd place - Championship Level 2, PSO Virgo Virtual 2024\n- 1st place - Championship Level 2, PSO Southwest - Dallas 2024\n- 1st place - Entertainment Level 1, PSO Taurus 2022",
+      "hidden": false
+    },
+    {
+      "id": "scarlett",
+      "name": "Scarlett",
+      "role": "",
+      "groups": [
+        "Pole"
+      ],
+      "classes": "Intermediate Pole Choreography, Heels Choreography",
+      "photo": "/images/instructor-scarlett.webp",
+      "photoAlt": "Scarlett holding a pose on the pole on stage under blue light",
+      "photoFocus": "55% 40%",
+      "bio": "Scarlett has been a Chrome Pole and Aerial Studio member since March 2022. At first, she was nervous about attending a class alone, but ultimately, she found a sense of belonging at Chrome. She says through consistent practice within a safe and supportive environment, she has developed a heightened sense of self-awareness and cultivated a newfound sense of confidence. She recommends utilizing the New Student Package and exploring different classes to fully immerse yourself in the studio's uplifting atmosphere. She loves to create a fun and positive atmosphere, so you primarily see her instructing Private Parties, teaching the fundamentals in Beginner Flow, or letting loose in Heels Choreo and Freestyle. When she isn’t at the studio, you can catch her planning her next trip, exploring new music, volunteering around OKC, or playing as the first base woman on a 4x championship-winning kickball team.",
+      "credentials": "**Awards**\n\n- 1st place - Heels Level 3, PSO Southwest - Dallas 2024\n- 3rd place - Heels level 3, PSO Gemini",
       "hidden": false
     },
     {
@@ -1100,21 +1115,6 @@
       "photoFocus": "50% 30%",
       "bio": "",
       "credentials": "",
-      "hidden": false
-    },
-    {
-      "id": "scarlett",
-      "name": "Scarlett",
-      "role": "",
-      "groups": [
-        "Pole"
-      ],
-      "classes": "Intermediate Pole Choreography, Heels Choreography",
-      "photo": "/images/instructor-scarlett.webp",
-      "photoAlt": "Scarlett holding a pose on the pole on stage under blue light",
-      "photoFocus": "55% 40%",
-      "bio": "Scarlett has been a Chrome Pole and Aerial Studio member since March 2022. At first, she was nervous about attending a class alone, but ultimately, she found a sense of belonging at Chrome. She says through consistent practice within a safe and supportive environment, she has developed a heightened sense of self-awareness and cultivated a newfound sense of confidence. She recommends utilizing the New Student Package and exploring different classes to fully immerse yourself in the studio's uplifting atmosphere. She loves to create a fun and positive atmosphere, so you primarily see her instructing Private Parties, teaching the fundamentals in Beginner Flow, or letting loose in Heels Choreo and Freestyle. When she isn’t at the studio, you can catch her planning her next trip, exploring new music, volunteering around OKC, or playing as the first base woman on a 4x championship-winning kickball team.",
-      "credentials": "**Awards**\n\n- 1st place - Heels Level 3, PSO Southwest - Dallas 2024\n- 3rd place - Heels level 3, PSO Gemini",
       "hidden": false
     },
     {
@@ -1249,36 +1249,6 @@
       "photoAlt": "Tressa smiling beside a pole",
       "photoFocus": "50% 20%",
       "bio": "Tressa was introduced to pole fitness in January of 2016. Having been weight training for a couple years prior, she thought pole would be a novel way to challenge herself, but it turned out to be so much more. Pole fitness gave her a new level of bodily awareness, surrounded her in a supportive community, and has been a creative outlet for her ever since. In 2018, she became a personal trainer as a part time job, and shortly thereafter started teaching pole fitness classes in her free time. She has been a student at Chrome Pole and Aerial since October of 2022, and is so excited to share her love of pole fitness as a Sub Instructor!",
-      "credentials": "",
-      "hidden": true
-    },
-    {
-      "id": "micah",
-      "name": "Micah",
-      "role": "",
-      "groups": [
-        "Aerial"
-      ],
-      "classes": "Aerial Hammock Combos",
-      "photo": "/images/instructor-micah.webp",
-      "photoAlt": "Micah reclining in an aerial hammock",
-      "photoFocus": "50% 30%",
-      "bio": "",
-      "credentials": "",
-      "hidden": true
-    },
-    {
-      "id": "courtney",
-      "name": "Courtney",
-      "role": "",
-      "groups": [
-        "Aerial"
-      ],
-      "classes": "Aerial Lyra 101, Aerial Lyra 201+, Aerial Conditioning",
-      "photo": "",
-      "photoAlt": "",
-      "photoFocus": "50% 30%",
-      "bio": "",
       "credentials": "",
       "hidden": true
     }
