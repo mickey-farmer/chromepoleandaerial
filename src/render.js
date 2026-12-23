@@ -348,11 +348,16 @@ export function renderBody(content, page, ctx = {}) {
   <nav class="menu" aria-label="Main">${site.menu.map(link).join('')}</nav>
   <a class="button top-button" href="${esc(h.url(site.menuButton.href))}"${external(site.menuButton.href)}>${esc(site.menuButton.label)}</a>
   <p class="top-social">${site.social.map(link).join('')}</p>
+  <details class="mobile-menu">
+    <summary aria-label="Menu"><span class="lines"></span></summary>
+    <nav class="drawer" aria-label="Main">
+      <div class="drawer-main">${site.menu.map(link).join('')}</div>
+      <a class="button" href="${esc(h.url(site.menuButton.href))}"${external(site.menuButton.href)}>${esc(site.menuButton.label)}</a>
+      <div class="drawer-more">${site.footerLinks.map(link).join('')}</div>
+      <div class="drawer-social">${site.social.map(link).join('')}</div>
+    </nav>
+  </details>
 </header>
-<div class="dock" data-edit="settings:menu">
-  <a class="button" href="${esc(h.url(site.menuButton.href))}"${external(site.menuButton.href)}>${esc(site.menuButton.label)}</a>
-  <details class="mobile-menu"><summary><span>Menu</span></summary><nav aria-label="Mobile"><div class="big-links">${site.menu.map(link).join('')}</div>${site.footerLinks.map(link).join('')}</nav></details>
-</div>
 ${showBar ? announcement(a, h) : ''}
 <main id="main">${main}</main>
 <footer class="foot" data-edit="settings:contact">

@@ -10,11 +10,13 @@ if (bar?.dataset.until) {
 // Close the phone menu after a tap, a tap outside, or Escape.
 const menu = document.querySelector('.mobile-menu');
 document.addEventListener('click', (e) => {
-  if (menu?.open && (e.target.closest('.mobile-menu nav a') || !e.target.closest('.mobile-menu'))) menu.open = false;
+  if (menu?.open && (e.target === menu || e.target.closest('.drawer a') || !e.target.closest('.mobile-menu'))) menu.open = false;
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary').focus(); }
 });
+
+document.addEventListener('focusin', (e) => { if (menu?.open && !menu.contains(e.target)) menu.open = false; });
 
 // Instructor filter.
 const filters = document.querySelector('.filters');
@@ -58,7 +60,7 @@ document.querySelectorAll('.tabset').forEach((set, s) => {
     show(n);
     panels[n].classList.add('arriving');
     // The bar may be stuck to the top of the screen, so go by where the whole set starts.
-    const start = set.getBoundingClientRect().top + scrollY;
+    const start = set.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(bar).top) || 0);
     if (scrollY > start) scrollTo({ top: start, behavior: 'instant' });
     history.replaceState(null, '', tabs[n].hash);
   };
