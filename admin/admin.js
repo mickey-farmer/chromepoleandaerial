@@ -616,6 +616,10 @@ async function showHistory() {
       i === 0 ? h('small', {}, 'Published now') : h('button', { type: 'button', class: 'quiet', onclick: (e) => { ref = v.ref; e.target.closest('dialog').close('ok'); } }, 'Open')))) : h('p', {}, 'Earlier versions show up here after you publish.');
     if (await dialog('Earlier versions', body, [['Close', '']]) !== 'ok') return;
     const old = await signedIn(() => call(`/content?ref=${ref}`));
+    // Versions from before reviews took turns kept one review directly on the section.
+    for (const s of old.content.pages.flatMap((p) => p.sections)) {
+      if (s.type === 'quote' && !s.quotes) { s.quotes = [{ text: s.text ?? '', name: s.name ?? '' }]; delete s.text; delete s.name; }
+    }
     const before = content;
     content = old.content;
     view = { kind: 'page', index: 0 };

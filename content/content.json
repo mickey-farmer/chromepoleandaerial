@@ -190,9 +190,29 @@
         {
           "type": "quote",
           "hidden": false,
-          "text": "I’ve deeply enjoyed classes, more so than I think I’ve enjoyed anything for a long time.",
-          "name": "Beth S.",
-          "tone": "peach"
+          "tone": "peach",
+          "quotes": [
+            {
+              "text": "I’ve deeply enjoyed classes, more so than I think I’ve enjoyed anything for a long time.",
+              "name": "Beth S."
+            },
+            {
+              "text": "Jeanette and her team are lifesavers in this city - I attended classes over the course of a year before having to move out of state, but my time at classes there were a safe haven for me during a difficult time. They are so welcoming, encouraging, and helped me feel good about and in my body while developing a new hobby. The community here is so lovely too. Even though I’m usually a shy introvert who is not used to dancing at all, it felt like a safe place to express myself there.",
+              "name": "Lucy S."
+            },
+            {
+              "text": "I love chrome! I’ve been attending aerial silks and lyra classes and the instructors are helpful and encouraging. I’m not very athletic/in the best shape, but these classes are approachable regardless of physical aptitude.",
+              "name": "Apollo D."
+            },
+            {
+              "text": "I look forward to going to Chrome every week! The staff and other students are so supportive and kind, I feel like it’s a second home. If you’re interested in trying pole or aerial, I’d start here!",
+              "name": "Ashlee D."
+            },
+            {
+              "text": "I love this place! Everyone here is always so sweet, inclusive, and encouraging! You’ll always feel very welcomed! I love how all of the instructors have their own unique personalities",
+              "name": "Blayklin P."
+            }
+          ]
         }
       ]
     },
@@ -258,8 +278,12 @@
         {
           "type": "quote",
           "hidden": false,
-          "text": "I’ve deeply enjoyed classes, more so than I think I’ve enjoyed anything for a long time.",
-          "name": "Beth S."
+          "quotes": [
+            {
+              "text": "I’ve deeply enjoyed classes, more so than I think I’ve enjoyed anything for a long time.",
+              "name": "Beth S."
+            }
+          ]
         }
       ]
     },

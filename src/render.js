@@ -182,8 +182,23 @@ const sections = {
   photo: (s, { h }) => `
     <figure class="wrap photo"><div class="slant">${h.img(s.image, s.imageAlt)}</div>${s.caption ? `<figcaption>${h.inline(s.caption)}</figcaption>` : ''}</figure>`,
 
-  quote: (s) => `
-    <figure class="wrap quote"><blockquote>“${esc(s.text)}”</blockquote>${s.name ? `<figcaption>${esc(s.name)}</figcaption>` : ''}</figure>`,
+  // One review, or several that site.js slides through. Longer reviews get smaller type.
+  // Older versions of the content kept a single quote directly on the section.
+  quote: (s) => {
+    const quotes = (s.quotes ?? [{ text: s.text, name: s.name }]).filter((q) => q.text?.trim());
+    const words = (q) => q.text.trim().split(/\s+/).length;
+    const slide = (q) => `<figure class="quote${words(q) > 50 ? ' long' : words(q) > 22 ? ' medium' : ''}" data-words="${words(q)}"><blockquote>“${esc(q.text.trim())}”</blockquote>${q.name ? `<figcaption>${esc(q.name)}</figcaption>` : ''}</figure>`;
+    return `
+    <div class="quotes"${quotes.length > 1 ? ' data-slides role="group" aria-label="Student reviews"' : ''}>
+      <div class="quote-track"${quotes.length > 1 ? ' tabindex="0"' : ''}>${quotes.map(slide).join('')}</div>
+      ${quotes.length > 1 ? `<div class="wrap quote-controls" hidden>
+        <button type="button" data-step="-1" aria-label="Previous review">←</button>
+        <button type="button" data-step="1" aria-label="Next review">→</button>
+        <span class="quote-count">1 of ${quotes.length}</span>
+        <button type="button" class="quote-pause">Pause</button>
+      </div>` : ''}
+    </div>`;
+  },
 
   prices: (s, { h, level }) => `
     <div class="wrap">${heading(s.heading, level)}${h.rich(s.text)}

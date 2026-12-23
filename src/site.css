@@ -249,8 +249,23 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 .step-photo img, .whole img { mix-blend-mode: multiply; } /* lets white photo backgrounds take on the page color */
 .steps li p { margin-top: 0.7rem; font-size: 1rem; line-height: 1.5; }
 
+.quote-track { display: flex; align-items: center; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.quote-track::-webkit-scrollbar { display: none; }
+.quote-track:focus-visible { outline-offset: -3px; }
+.quote { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; padding-inline: max(var(--gap), calc((100% - 76rem) / 2)); }
 .quote blockquote { font-size: clamp(2rem, calc(4.8 * var(--u)), 4.25rem); line-height: 1.04; font-weight: 700; font-stretch: 118%; letter-spacing: -0.035em; text-wrap: balance; }
+.quote.medium blockquote { font-size: clamp(1.6rem, calc(3.3 * var(--u)), 2.9rem); line-height: 1.12; letter-spacing: -0.03em; }
+.quote.long blockquote { max-width: 62rem; font-size: clamp(1.15rem, calc(2.1 * var(--u)), 1.8rem); line-height: 1.3; font-stretch: 108%; letter-spacing: -0.015em; text-wrap: pretty; }
 .quote figcaption { margin-top: 1rem; color: var(--soft); }
+.quote-controls { display: flex; align-items: center; gap: 0.6rem; margin-top: 2rem; }
+.quote-controls[hidden], .quote-controls [hidden] { display: none; }
+.quote-controls button { min-width: 3rem; height: 3rem; padding: 0 0.75rem; border: 1.5px solid currentColor; border-radius: 4px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.quote-controls button:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.quote-controls .quote-pause { border-color: transparent; text-decoration: underline; text-underline-offset: 0.25em; }
+.quote-count { margin-inline: 0.5rem auto; font-variant-numeric: tabular-nums; }
+/* The editor shows every review at once. */
+.preview .quote-track { display: grid; gap: 2rem; }
+
 .photo .slant { aspect-ratio: 16 / 9; }
 .photo figcaption { margin-top: 0.75rem; color: var(--soft); }
 
