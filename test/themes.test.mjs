@@ -84,6 +84,7 @@ test('the announcement is readable on any background color', () => {
 test('size and color choices reach the page, and anything else is ignored', () => {
   const c = structuredClone(content);
   c.site.announcement = { show: true, text: 'Hi', until: '', tone: 'custom', color: '#336699', size: 'xl' };
+  c.pages[0].sections = [{ type: 'intro', heading: 'Hi' }, { type: 'callout', heading: 'Offer', text: '', tone: 'blush' }];
   Object.assign(c.pages[0].sections[1], { textSize: 'large', space: 'small', photoSize: '"><script>' });
   const html = renderPage(c, c.pages[0]);
   assert.match(html, /class="bar tone-custom size-xl" style="--fill:#336699;color:#fbf9f8"/);

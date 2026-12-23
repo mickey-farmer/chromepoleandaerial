@@ -69,3 +69,12 @@ test('the editor never mixes new files with old saved copies', async () => {
     for (const line of imports) assert.ok(line.includes(`?v=${stamp}'`), `${f}: ${line}`);
   }
 });
+
+test('the New here section keeps its address when the heading changes', () => {
+  const c = structuredClone(content);
+  c.pages[0].sections = [{ type: 'start', heading: 'Welcome in', text: '', items: [{ title: 'Pick', text: 'One', href: 'javascript:alert(1)' }, { title: 'Go', text: '' }] }];
+  const html = renderPage(c, c.pages[0]);
+  assert.match(html, /<section id="new-here" class="section s-start/);
+  assert.ok(!html.includes('javascript:'));
+  assert.ok(html.includes('<h3>Go</h3>'));
+});

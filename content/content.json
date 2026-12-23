@@ -34,6 +34,10 @@
     },
     "menu": [
       {
+        "label": "New here?",
+        "href": "/#new-here"
+      },
+      {
         "label": "Classes",
         "href": "/classes"
       },
@@ -231,18 +235,40 @@
           "imageAlt": "CHROME owner Jeanette reaching toward the camera from purple aerial silks"
         },
         {
-          "type": "callout",
+          "type": "start",
           "hidden": false,
-          "heading": "Your first class is $10",
-          "text": "Use code **FIRSTCLASS** when you book. Start with any class that ends in 101. No experience needed.",
+          "tone": "blush",
+          "heading": "New here? Your first class is $10",
+          "text": "Use code **FIRSTCLASS** when you book. No experience needed.",
           "buttons": [
             {
-              "label": "Find a 101 class",
+              "label": "Book for $10",
               "href": "/book-a-class",
               "style": "primary"
+            },
+            {
+              "label": "Prices and FAQs",
+              "href": "/faqs",
+              "style": "secondary"
             }
           ],
-          "tone": "blush"
+          "items": [
+            {
+              "title": "Pick a class",
+              "text": "Start with any class that ends in 101.",
+              "href": "/classes"
+            },
+            {
+              "title": "Know what to wear",
+              "text": "Shorts for pole, leggings for aerial, no jewelry.",
+              "href": "/faqs#your-first-class"
+            },
+            {
+              "title": "Find the studio",
+              "text": "Inside Sailor & The Dock, with free parking.",
+              "href": "/location"
+            }
+          ]
         },
         {
           "type": "cards",

@@ -137,6 +137,12 @@ const sections = {
   callout: (s, { h, level }) => `
     <div class="wrap callout-inner"><div>${heading(s.heading, level)}${h.rich(s.text)}</div>${h.buttons(s.buttons)}</div>`,
 
+  start: (s, { h, level }) => `
+    <div class="wrap">
+      <div class="start-top"><div>${heading(s.heading, level)}${h.rich(s.text)}</div>${h.buttons(s.buttons)}</div>
+      <ol class="start-steps">${(s.items ?? []).map((i) => `<li><h3>${i.href ? `<a href="${esc(h.url(i.href))}"${external(i.href)}>${esc(i.title)}</a>` : esc(i.title)}</h3>${h.rich(i.text)}</li>`).join('')}</ol>
+    </div>`,
+
   split: (s, { h, level }) => `
     <div class="wrap split-grid${s.imageSide === 'left' ? ' image-left' : ''}">
       <div class="split-copy">${heading(s.heading, level)}${h.rich(s.text)}${h.buttons(s.buttons)}</div>
@@ -324,7 +330,8 @@ export function renderBody(content, page, ctx = {}) {
   let tabs = [];
   const closeTabs = () => { main += tabset(tabs, ctx); tabs = []; };
   visible.forEach(({ s, i }, n) => {
-    let id = slugify(s.heading);
+    // Menus link to this one, so its address stays put when the heading changes.
+    let id = s.type === 'start' ? 'new-here' : slugify(s.heading);
     if (!id || ids.has(id)) id = `section-${i + 1}`;
     ids.add(id);
     const level = n === 0 ? 1 : 2;

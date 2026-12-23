@@ -196,7 +196,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 .toned:first-child, .toned + .toned, .s-poster + .toned { margin-top: 0; }
 .toned:has(+ .toned), .toned:last-child { margin-bottom: 0; }
 .tone-blush { --fill: var(--blush); }
-.s-callout.tone-blush, .bar.tone-blush { --fill: var(--callout); }
+.s-callout.tone-blush, .s-start.tone-blush, .bar.tone-blush { --fill: var(--callout); }
 .tone-peach { --fill: var(--quote); --soft: var(--ink); --line: color-mix(in srgb, var(--ink) 20%, transparent); }
 .bar.tone-peach { --fill: var(--tint); color: var(--night); }
 .bar.tone-peach a:hover { color: inherit; text-decoration-thickness: 2px; }
@@ -222,6 +222,22 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 
 .section .callout-inner h2 + * { margin-top: 0.6rem; }
 .section .callout-inner .buttons { margin-top: 0; }
+
+/* New here? A compact offer with a few steps */
+.s-start.toned { padding-block: calc(clamp(1.75rem, 3.2vw, 2.75rem) * var(--room, 1)); }
+.start-top { display: flex; flex-wrap: wrap; gap: 1.1rem 1.5rem; align-items: center; justify-content: space-between; }
+.s-start :is(h1, h2) { font-size: calc(clamp(1.75rem, calc(2.9 * var(--u)), 2.75rem) * var(--heads, 1)); }
+.section .start-top :is(h1, h2) + * { margin-top: 0.6rem; }
+.section .start-top .buttons { margin-top: 0; }
+.section .start-steps { list-style: none; padding: 0; margin-top: 1.4rem; counter-reset: step; display: grid; gap: 0 clamp(1.5rem, 3vw, 2.5rem); }
+.section .start-steps li { position: relative; counter-increment: step; display: grid; grid-template-columns: 2.1rem 1fr; align-content: start; margin: 0; padding-block: 0.8rem; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.start-steps li::before { content: counter(step); grid-row: 1 / span 2; font-size: 1.4rem; font-weight: 700; font-stretch: 125%; line-height: 1.2; color: var(--accent); }
+.tone-red .start-steps li::before, .tone-black .start-steps li::before { color: inherit; }
+.start-steps li > * { grid-column: 2; }
+.start-steps h3 { font-size: calc(1.125rem * var(--words, 1)); }
+.start-steps h3 a::after { content: ""; position: absolute; inset: 0; } /* the whole step is the link */
+.section .start-steps li p { margin-top: 0.15rem; font-size: calc(1rem * var(--words, 1)); line-height: 1.45; }
+@media (min-width: 720px) { .section .start-steps { grid-template-columns: repeat(3, 1fr); } .section .start-steps li { padding-bottom: 0; } }
 
 .cards { display: grid; gap: 2rem clamp(1.25rem, 2.5vw, 2rem); }
 .section .cards, .section .features, .section .steps, .section .prices { margin-top: 2rem; }

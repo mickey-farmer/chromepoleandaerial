@@ -145,6 +145,7 @@ function restructure(work, undoMessage) {
 
 const pageChoices = () => [
   ...content.pages.map((p) => [p.slug ? `/${p.slug}` : '/', p.slug ? p.title : 'Home']),
+  ...content.pages.filter((p) => p.sections.some((s) => s.type === 'start')).map((p) => [`/${p.slug}#new-here`, `${p.slug ? p.title : 'Home'}: New here?`]),
   ...content.classGroups.map((g) => [`/classes#${g.id}`, `Classes: ${g.name}`]),
 ];
 
