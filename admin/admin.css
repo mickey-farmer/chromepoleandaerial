@@ -76,6 +76,18 @@ legend { padding: 0; margin-bottom: 0.35rem; }
 .focus { cursor: crosshair; }
 .dot { position: absolute; width: 1.4rem; height: 1.4rem; margin: -0.7rem; border: 3px solid var(--paper); border-radius: 50%; background: var(--red); box-shadow: 0 0 0 1px var(--ink); pointer-events: none; }
 
+.theme-choice { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; padding: 0.35rem 0.7rem; border: 1.5px solid var(--line); border-radius: 4px; cursor: pointer; }
+.theme-choice:hover { border-color: #cdbfb9; }
+.theme-choice:has(:checked) { border-color: var(--ink); font-weight: 600; }
+.theme-choice input { accent-color: var(--ink); width: 1.1rem; height: 1.1rem; min-height: 0; flex: none; margin: 0; }
+.swatch { display: flex; flex: none; border: 1px solid #cdbfb9; border-radius: 3px; overflow: hidden; }
+.swatch i { width: 1.15rem; height: 1.5rem; }
+.color, .month-day { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0.5rem; }
+.month-day { grid-template-columns: minmax(0, 1fr) 5.5rem; }
+.color input[type="color"] { padding: 0.2rem; cursor: pointer; }
+.seasons { position: relative; }
+.seasons legend { position: absolute; clip-path: inset(50%); }
+
 .preview { display: grid; grid-template-rows: auto minmax(0, 1fr); background: #f3eeeb; border-left: 1px solid var(--line); min-width: 0; }
 .preview-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.5rem 1rem; }
 .segments { display: flex; border: 1.5px solid #cdbfb9; border-radius: 4px; overflow: hidden; }

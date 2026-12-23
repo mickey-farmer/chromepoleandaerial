@@ -4,6 +4,7 @@
 
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 import { curriculumHtml, studioDate } from './curriculum.js';
+import { themeHead } from './themes.js';
 
 export const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => escapes[c]);
 
@@ -22,6 +23,7 @@ export const pagePath = (slug) => (slug ? `/${slug}` : '/');
 
 /**
  * ctx.base      path prefix, e.g. "/chromepoleandaerial" on github.io, "" on the real domain
+ * ctx.theme     optional theme id to show instead of today's (the editor's preview)
  * ctx.preview   true inside the editor: embeds become placeholders
  * ctx.asset     optional (path) => url, lets the editor show photos that aren't live yet
  * ctx.version   optional, added to the stylesheet and script addresses so browsers never pair new pages with old ones
@@ -280,6 +282,19 @@ const sections = {
   },
 };
 
+const ring = '<circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/>';
+const heart = 'M20 30.5C13 25.5 9.5 21.5 9.5 17A5.5 5.5 0 0 1 20 14.7 5.5 5.5 0 0 1 30.5 17c0 4.5-3.5 8.5-10.5 13.5z';
+const badgeIcons = {
+  woman: `${ring}<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="20" cy="15.5" r="6"/><path d="M20 21.5v10M15.5 27h9"/></g>`,
+  rainbow: `<clipPath id="heart"><path d="${heart}"/></clipPath>${ring}<g clip-path="url(#heart)">${['#e0605b', '#ea9a52', '#efd05c', '#62ad72', '#5a8ccb', '#9a6cbe'].map((c, i) => `<path fill="${c}" d="M8 ${(11 + i * 3.3).toFixed(1)}h24v3.4H8z"/>`).join('')}</g>`,
+};
+function badges(list, h) {
+  const shown = (list ?? []).filter((b) => b.label);
+  if (!shown.length) return '';
+  const icon = (b) => (b.icon === 'image' && b.image ? `<img src="${esc(h.asset(b.image))}" alt="" width="36" height="36" loading="lazy">` : badgeIcons[b.icon] ? `<svg viewBox="0 0 40 40" aria-hidden="true">${badgeIcons[b.icon]}</svg>` : '');
+  return `  <ul class="wrap badges" data-edit="settings:badges">${shown.map((b) => `<li>${icon(b)}${esc(b.label)}</li>`).join('')}</ul>\n`;
+}
+
 export const tones = ['blush', 'peach', 'red', 'black'];
 export const sectionTypes = Object.keys(sections);
 
@@ -287,6 +302,8 @@ export function renderBody(content, page, ctx = {}) {
   const h = helpers(ctx);
   const { site } = content;
   const a = site.announcement ?? {};
+  // Only the original logo picture can be recolored; an uploaded one keeps its own colors.
+  const tinted = site.theme?.tintLogo !== false && site.logo === '/images/logo.webp';
   const showBar = a.show && a.text && !(a.until && a.until < studioDate());
   const here = pagePath(page.slug);
   const link = (l) =>
@@ -311,7 +328,7 @@ export function renderBody(content, page, ctx = {}) {
   return `
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" data-edit="settings:menu">
-  <a class="logo" href="${esc(h.url('/'))}"><img src="${esc(h.asset(site.logo))}" alt="${esc(site.name)}, home" width="640" height="362"></a>
+  <a class="logo${tinted ? ' logo-tinted' : ''}"${tinted ? ` style="--logo:url(${esc(h.asset(site.logo))})"` : ''} href="${esc(h.url('/'))}"><img src="${esc(h.asset(site.logo))}" alt="${esc(site.name)}, home" width="640" height="362"></a>
   <nav class="menu" aria-label="Main">${site.menu.map(link).join('')}</nav>
   <a class="button top-button" href="${esc(h.url(site.menuButton.href))}"${external(site.menuButton.href)}>${esc(site.menuButton.label)}</a>
   <p class="top-social">${site.social.map(link).join('')}</p>
@@ -328,7 +345,7 @@ ${showBar ? `<div class="bar" data-until="${esc(a.until)}" data-edit="settings:a
     <p><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><br><a href="tel:${esc(site.phone.replace(/[^\d+]/g, ''))}">${esc(site.phone)}</a><br>${site.social.map(link).join('<br>')}</p>
     <nav aria-label="More">${site.footerLinks.map(link).join('')}</nav>
   </div>
-  <p class="wrap legal">© ${studioDate().slice(0, 4)} ${esc(site.name)}</p>
+${badges(site.badges, h)}  <p class="wrap legal">© ${studioDate().slice(0, 4)} ${esc(site.name)}</p>
 </footer>`;
 }
 
@@ -344,8 +361,9 @@ export function renderPage(content, page, ctx = {}) {
     '@context': 'https://schema.org', '@type': 'SportsActivityLocation', name: site.name, url: origin, image: share,
     telephone: site.phone, email: site.email, address: site.address.join(', '), sameAs: site.social.map((s) => s.href),
   };
+  const theme = themeHead(site.theme, { only: ctx.theme });
   return `<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="${esc(theme.id)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -361,6 +379,7 @@ ${ctx.noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="${esc(h.url('/favicon.svg'))}" type="image/svg+xml">
 <link rel="preload" href="${esc(h.url('/fonts/archivo.woff2'))}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${esc(h.url('/site.css'))}${ver}">
+<style id="theme">${theme.style}</style>${theme.script && !ctx.preview ? `<script>${theme.script}</script>` : ''}
 ${page.slug ? '' : `<script type="application/ld+json">${JSON.stringify(business).replace(/</g, '\\u003c')}</script>`}
 </head>
 <body${ctx.preview ? ' class="preview"' : ''}>${renderBody(content, page, ctx)}

@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { dirname, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from './build.mjs';
+import { keepThemes } from './src/themes.js';
 import { findProblem } from './src/validate.js';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -30,6 +31,7 @@ async function api(req, path) {
     if (save.base !== hash(text)) return [409, { error: 'The site changed since you opened the editor.' }];
     const problem = findProblem(save.content);
     if (problem) return [400, { error: problem }];
+    keepThemes(save.content, JSON.parse(text), save.removedThemes);
     for (const { path: p, sha } of save.images) {
       if (!/^images\/uploads\/[a-z0-9-]+\.(jpg|png)$/.test(p)) return [400, { error: 'That photo can’t be saved.' }];
       await mkdir(join(root, 'static/images/uploads'), { recursive: true });

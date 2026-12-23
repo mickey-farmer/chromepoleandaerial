@@ -1,5 +1,6 @@
 // The save service. It checks who is signed in, then saves the editor's changes to
 // GitHub as a normal commit on main. The GitHub token never reaches the browser.
+import { keepThemes } from '../../src/themes.js';
 import { findProblem } from '../../src/validate.js';
 
 const CONTENT = 'content/content.json';
@@ -122,7 +123,7 @@ async function save(request, env) {
   if (text.length > MAX_CONTENT) throw new Refusal(413, 'That’s too much text to save at once.');
   let input;
   try { input = JSON.parse(text); } catch { throw new Refusal(400, 'The change couldn’t be read.'); }
-  const { base, content, images = [], summary } = input;
+  const { base, content, images = [], summary, removedThemes } = input;
   const problem = findProblem(content);
   if (problem) throw new Refusal(400, problem);
   if (!Array.isArray(images) || images.length > 80) throw new Refusal(400, 'That’s too many photos at once.');
@@ -132,6 +133,8 @@ async function save(request, env) {
 
   const parent = await headCommit(env);
   if (await contentAt(env, parent) !== base) throw new Refusal(409, CONFLICT);
+  // An editor tab left open for days, or any other mix-up, can't drop someone's custom theme.
+  keepThemes(content, (await readContent(env, parent)).content, Array.isArray(removedThemes) ? removedThemes : []);
   const { tree } = await github(env, `/git/commits/${parent}`);
   const file = { mode: '100644', type: 'blob' };
   const newTree = await github(env, '/git/trees', { method: 'POST', body: { base_tree: tree.sha, tree: [

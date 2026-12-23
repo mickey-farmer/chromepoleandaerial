@@ -1,6 +1,8 @@
 // The rules content must meet before it can be saved or published.
 // Used by the editor's server (worker/), the build and the tests.
 
+import { findThemeProblem } from './themes.js';
+
 const RESERVED = new Set(['admin', 'images', 'fonts', 'home', 'login']);
 const isText = (v) => typeof v === 'string';
 
@@ -14,6 +16,9 @@ export function findProblem(content) {
   if (!site.menuButton || typeof site.menuButton !== 'object') return 'The menu button is missing.';
   if (!/^\d+$/.test(site.momenceId)) return 'The Momence ID should be a number, like 235677.';
   if (!Array.isArray(pages) || !Array.isArray(classGroups) || !Array.isArray(instructors)) return 'Part of the content is missing.';
+  const themeProblem = findThemeProblem(site.theme);
+  if (themeProblem) return themeProblem;
+  if (site.badges !== undefined && !Array.isArray(site.badges)) return 'The footer badges are missing.';
   const slugs = new Set();
   for (const page of pages) {
     if (!isText(page?.title) || !page.title.trim()) return 'Every page needs a title.';

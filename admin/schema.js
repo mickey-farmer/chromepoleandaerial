@@ -1,5 +1,5 @@
 // What the editor shows for each kind of content.
-// Field types: text, rich, plain, toggle, choice, number, date, image, link, checks, lines, list
+// Field types: text, rich, plain, toggle, choice, number, date, monthday, theme, image, link, checks, lines, list
 
 const heading = { key: 'heading', label: 'Heading', type: 'text' };
 const text = { key: 'text', label: 'Text', type: 'rich' };
@@ -14,7 +14,7 @@ const buttons = {
   ],
 };
 
-const tone = { key: 'tone', label: 'Background', type: 'choice', options: [['', 'White'], ['blush', 'Blush'], ['peach', 'Peach'], ['red', 'Red'], ['black', 'Black']] };
+const tone = { key: 'tone', label: 'Background', type: 'choice', options: [['', 'Plain'], ['blush', 'Pale'], ['peach', 'Soft color'], ['red', 'Strong color'], ['black', 'Dark']] };
 
 export const sectionKinds = {
   poster: { name: 'Big opening with a cut-out photo', fields: [heading, text, buttons, image()], note: 'This looks best with a photo that has its background removed, saved as a PNG. On an iPhone, press and hold the person in a photo to lift them out.', blank: { heading: 'New headline', text: '', buttons: [], image: '', imageAlt: '' } },
@@ -67,7 +67,14 @@ export const instructor = {
 
 const menuLink = { type: 'list', item: 'link', title: 'label', blank: { label: 'New link', href: '/' }, fields: [{ key: 'label', label: 'Text', type: 'text' }, link] };
 
+export const season = { key: 'seasons', label: 'Holidays and seasons', type: 'list', item: 'season', title: 'name', describe: (s) => `${s.name || 'Season'}: ${s.on ? 'on' : 'off'}, ${[s.from, s.to].map((d) => new Date(`2000-${d}T12:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })).join(' to ')}`, blank: { name: 'New season', on: false, theme: 'chrome', from: '01-01', to: '01-31' }, fields: [
+  { key: 'on', label: 'Turn on by itself every year on these dates', type: 'toggle' },
+  { key: 'name', label: 'Name (not shown on the website)', type: 'text' },
+  { key: 'theme', label: 'Theme', type: 'theme' },
+  { key: 'from', label: 'First day', type: 'monthday' }, { key: 'to', label: 'Last day', type: 'monthday' }] };
+
 export const settings = [
+  { id: 'theme', name: 'Theme' }, // drawn by themeForm in admin.js
   { id: 'announcement', name: 'Announcement bar', at: 'announcement', fields: [
     { key: 'show', label: 'Show the announcement', type: 'toggle' },
     { key: 'text', label: 'Message', type: 'text' },
@@ -95,6 +102,11 @@ export const settings = [
     { key: 'email', label: 'Email', type: 'text' },
     { key: 'phone', label: 'Phone', type: 'text' },
     { key: 'social', label: 'Social links', ...menuLink }] },
+  { id: 'badges', name: 'Footer badges', fields: [
+    { key: 'badges', label: 'Badges', type: 'list', item: 'badge', title: 'label', blank: { label: 'New badge', icon: 'none', image: '' }, fields: [
+      { key: 'label', label: 'Words', type: 'text' },
+      { key: 'icon', label: 'Icon', type: 'choice', options: [['none', 'Words only'], ['woman', 'Woman symbol'], ['rainbow', 'Rainbow heart'], ['image', 'My own picture']] },
+      { key: 'image', label: 'My own picture (used when Icon is set to it)', type: 'image' }] }] },
   { id: 'studio', name: 'Logo and Momence', fields: [
     { key: 'name', label: 'Studio name', type: 'text' },
     { key: 'logo', label: 'Logo', type: 'image' },

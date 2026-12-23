@@ -145,6 +145,31 @@ test('a save never overwrites someone else’s change', async () => {
   assert.equal(repo.head, 'd'.repeat(40));
 });
 
+test('a save can’t lose a custom theme unless someone deleted it', async () => {
+  const mine = { id: 'custom-a', name: 'Recital', main: '#336699', soft: '#ddeeff' };
+  const setUp = async () => {
+    resetRepo();
+    const withTheme = structuredClone(content);
+    withTheme.site.theme.custom = [mine];
+    const text = JSON.stringify(withTheme);
+    repo.blobs[sha(text)] = text;
+    repo.commits[repo.head].content = sha(text);
+    const token = await signIn();
+    return { token, base: (await ask('GET', '/content', { token })).data.base };
+  };
+  const after = async (token) => (await ask('GET', '/content', { token })).data.content.site.theme;
+  for (const lose of [(c) => { c.site.theme.custom = []; }, (c) => { delete c.site.theme; }]) {
+    const { token, base } = await setUp();
+    const stale = structuredClone(content);
+    lose(stale);
+    assert.equal((await ask('POST', '/save', { token, body: { base, content: stale, images: [] } })).status, 200);
+    assert.deepEqual((await after(token)).custom, [mine]);
+  }
+  const { token, base } = await setUp();
+  assert.equal((await ask('POST', '/save', { token, body: { base, content, images: [], removedThemes: ['custom-a'] } })).status, 200);
+  assert.deepEqual((await after(token)).custom, []);
+});
+
 test('only safe photos in the uploads folder are accepted', async () => {
   resetRepo();
   const token = await signIn();
